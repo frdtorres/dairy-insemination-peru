@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Maturation curve: yield differential by years of use relative to non-adopters, ENA 2022--2025 (log points)}
+\label{tab:maturation}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{Artificial insemination} & \multicolumn{2}{c}{Improved sires} & \multicolumn{2}{c}{Adopters (n)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Years of use & FE & Weighted FE & GPS & Causal forest & FE & Weighted FE & AI & Sires \\
+\midrule
+0--2 & 0.051 & 0.179 & 0.229 & 0.187 & 0.149 & 0.179 & 525 & 854 \\
+ & (0.037) & (0.099) & (0.055) & (0.137) & (0.030) & (0.084) &  &  \\[1pt]
+3--5 & 0.198 & 0.304 & 0.325 & 0.371 & 0.236 & 0.289 & 978 & 2,230 \\
+ & (0.030) & (0.051) & (0.054) & (0.084) & (0.020) & (0.038) &  &  \\[1pt]
+6--10 & 0.235 & 0.248 & 0.345 & 0.315 & 0.257 & 0.235 & 1,040 & 2,969 \\
+ & (0.028) & (0.043) & (0.055) & (0.055) & (0.018) & (0.032) &  &  \\[1pt]
+11+ & 0.283 & 0.280 & 0.388 & 0.378 & 0.264 & 0.272 & 1,182 & 5,230 \\
+ & (0.027) & (0.045) & (0.062) & (0.051) & (0.016) & (0.036) &  &  \\[1pt]
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item FE: district and year fixed effects, SE clustered by PSU; GPS: generalized propensity score weights with regression adjustment, 200 bootstrap replications; causal forest: ATT per bin. Source: INEI, ENA; authors' estimates.
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}

@@ -1,0 +1,35 @@
+:root{
+  --fondo:#0f1518; --panel:#151d21; --borde:#243036; --texto:#e6eef0;
+  --suave:#93a7ae; --acento:#17a4ae; --mar:#0b1114;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif}
+body{background:var(--fondo);color:var(--texto)}
+#app{display:flex;height:100vh}
+#panel{width:330px;flex:0 0 330px;background:var(--panel);border-right:1px solid var(--borde);
+  padding:18px 18px 12px;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+#mapa{flex:1;background:var(--mar)}
+h1{font-size:17px;margin:0 0 4px;line-height:1.25}
+.sub{margin:0;font-size:12px;color:var(--suave)}
+.control label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--suave);margin-bottom:7px}
+.segmento{display:flex;border:1px solid var(--borde);border-radius:7px;overflow:hidden}
+.segmento button{flex:1;background:transparent;border:0;color:var(--suave);padding:7px 6px;
+  font-size:13px;cursor:pointer}
+.segmento button.activo{background:var(--acento);color:#04191b;font-weight:600}
+select{width:100%;background:#0e1518;color:var(--texto);border:1px solid var(--borde);
+  border-radius:7px;padding:8px;font-size:13px}
+.nota{font-size:12px;color:var(--suave);line-height:1.45;margin:8px 0 0}
+.check{display:flex;align-items:center;gap:7px;font-size:12px;text-transform:none;
+  letter-spacing:0;color:var(--suave);margin-top:12px}
+.check input{accent-color:var(--acento)}
+#leyenda .fila{display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:4px}
+#leyenda .caja{width:24px;height:12px;border-radius:2px;flex:0 0 24px}
+#detalle .nombre{font-size:15px;font-weight:600;margin:0 0 8px}
+#detalle table{width:100%;border-collapse:collapse;font-size:12.5px}
+#detalle td{padding:3px 0;color:var(--suave)}
+#detalle td.v{text-align:right;color:var(--texto);font-variant-numeric:tabular-nums}
+#detalle .aviso{color:#e0a44a;font-size:12px;margin-top:8px}
+footer p{font-size:11px;color:#6d8088;line-height:1.5;margin:0 0 6px}
+.leaflet-container{background:var(--mar)}
+@media (max-width:820px){#app{flex-direction:column}#panel{width:100%;flex:0 0 auto;max-height:46vh}}

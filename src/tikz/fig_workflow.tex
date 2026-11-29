@@ -1,0 +1,91 @@
+% Diagrama del flujo de procesamiento del Paper 1 (figura de métodos).
+% Se compila con R/21_diagrama_flujo.R, que antes escribe cifras_flujo.tex.
+% Estilo: Helvetica, paleta Okabe-Ito, cajas con sombra suave, ancho de página Elsevier (190 mm).
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}
+\sansmath
+\usepackage{fontawesome5}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,backgrounds,arrows.meta,shadows.blur,calc}
+\input{cifras_flujo.tex}
+
+% Okabe-Ito
+\definecolor{oiazul}{HTML}{0072B2}
+\definecolor{oiverde}{HTML}{009E73}
+\definecolor{oinaranja}{HTML}{E69F00}
+\definecolor{oirojo}{HTML}{D55E00}
+\definecolor{oimorado}{HTML}{CC79A7}
+\definecolor{tinta}{HTML}{263238}
+
+\begin{document}
+\fontsize{7}{8.4}\selectfont
+\begin{tikzpicture}[
+  node distance=3mm and 5mm,
+  caja/.style={draw=#1, line width=0.6pt, fill=white, rounded corners=1.6mm,
+               blur shadow={shadow blur steps=6, shadow xshift=0.35mm, shadow yshift=-0.35mm, shadow opacity=22},
+               text width=35mm, minimum height=14mm, inner sep=1.7mm, align=left, text=tinta},
+  flecha/.style={-{Latex[length=1.8mm,width=1.5mm]}, line width=0.7pt, draw=#1},
+  etapa/.style={-{Triangle[length=3.2mm,width=5.2mm]}, line width=2.6pt, draw=tinta!35},
+  zona/.style={draw=#1!55, dashed, line width=0.5pt, rounded corners=2.5mm, inner sep=2.2mm, fill=#1!5},
+  etiqueta/.style={text height=1.7ex, text depth=0.4ex, font=\bfseries\fontsize{7.5}{9}\selectfont, text=#1}
+]
+% Cada caja: ícono y título, una cifra o idea clave en grande, y una línea de detalle.
+\newcommand{\caja}[4]{{\color{#1}#2}\ \textbf{#3}\par\vspace{0.6mm}#4}
+\newcommand{\grande}[2]{{\bfseries\fontsize{9.5}{11}\selectfont\color{#1}#2}}
+
+% ---------------- 1. Fuentes ----------------
+\node[caja=oiazul] (ena) {\caja{oiazul}{\faDatabase}{Farm survey (INEI)}{%
+  \grande{oiazul}{\cfrondas{} rounds}\\ ENA microdata, 2014--2025}};
+\node[caja=oiazul, below=of ena] (rs) {\caja{oiazul}{\faSatellite}{Remote sensing}{%
+  \grande{oiazul}{Altitude, NDVI, frost}\\ Earth Engine, \cfaltitud{} farms}};
+\node[caja=oiazul, below=of rs] (geo) {\caja{oiazul}{\faMapMarked*}{Boundaries}{%
+  \grande{oiazul}{Districts, provinces}\\ INEI codes, Census 2017 frame}};
+
+% ---------------- 2. Procesamiento (embudo de la muestra) ----------------
+\node[caja=oiverde, right=8mm of ena.north east, anchor=north west] (arm) {\caja{oiverde}{\faLink}{Harmonisation}{%
+  \grande{oiverde}{\cfproductores{} farms}\\ cow-milk producers, 11 designs}};
+\node[caja=oiverde, below=of arm] (fil) {\caja{oiverde}{\faFilter}{Cleaning}{%
+  \grande{oiverde}{\cfanalitica{} farms}\\ complete design, trimmed yield}};
+\node[caja=oiverde, below=of fil] (cov) {\caja{oiverde}{\faLayerGroup}{Analytic file 2022--2025}{%
+  \grande{oiverde}{\cfmodeloB{} farms}\\ \cfadoptantes{} AI adopters, years known}};
+
+% ---------------- 3. Modelos ----------------
+\node[caja=oinaranja, right=8mm of arm.north east, anchor=north west] (eco) {\caja{oinaranja}{\faCalculator}{Econometrics}{%
+  \grande{oinaranja}{FE, IPWRA, GPS}\\ district and year effects, RIF gap}};
+\node[caja=oinaranja, below=of eco] (cf) {\caja{oinaranja}{\faTree}{Causal forests}{%
+  \grande{oinaranja}{ATT and CATE}\\ by years of use, calibrated}};
+\node[caja=oinaranja, below=of cf] (rob) {\caja{oinaranja}{\faCheckDouble}{Robustness}{%
+  \grande{oinaranja}{Sensitivity}\\ without 2019, 2021; design break}};
+
+% ---------------- 4. Salidas ----------------
+\node[caja=oirojo, right=8mm of eco.north east, anchor=north west] (cur) {\caja{oirojo}{\faChartLine}{Maturation curve}{%
+  \grande{oirojo}{Gain by years}\\ yield differential since adoption}};
+\node[caja=oirojo, below=of cur] (het) {\caja{oirojo}{\faProjectDiagram}{Heterogeneity, returns}{%
+  \grande{oirojo}{Who gains}\\ altitude, forage, soles per cow}};
+\node[caja=oirojo, below=of het] (dss) {\caja{oirojo}{\faDesktop}{Decision support}{%
+  \grande{oirojo}{Web viewer}\\ 13 indicators, 192 provinces}};
+
+% ---------------- Zonas ----------------
+\begin{scope}[on background layer]
+  \node[zona=oiazul, fit=(ena)(geo)] (z1) {};
+  \node[zona=oiverde, fit=(arm)(cov)] (z2) {};
+  \node[zona=oinaranja, fit=(eco)(rob)] (z3) {};
+  \node[zona=oirojo, fit=(cur)(dss)] (z4) {};
+\end{scope}
+\node[etiqueta=oiazul, above=0.6mm of z1.north] {1\quad Data sources};
+\node[etiqueta=oiverde, above=0.6mm of z2.north |- z1.north] {2\quad Processing};
+\node[etiqueta=oinaranja, above=0.6mm of z3.north |- z1.north] {3\quad Modelling};
+\node[etiqueta=oirojo, above=0.6mm of z4.north |- z1.north] {4\quad Outputs};
+
+% ---------------- Flujo ----------------
+% Entre etapas, una sola flecha gruesa; dentro del procesamiento, el embudo de la muestra.
+\draw[etapa] ($(z1.east)+(0.4mm,0)$) -- ($(z2.west)+(-0.4mm,0)$);
+\draw[etapa] ($(z2.east)+(0.4mm,0)$) -- ($(z3.west)+(-0.4mm,0)$);
+\draw[etapa] ($(z3.east)+(0.4mm,0)$) -- ($(z4.west)+(-0.4mm,0)$);
+\draw[flecha=oiverde] (arm) -- (fil);
+\draw[flecha=oiverde] (fil) -- (cov);
+\end{tikzpicture}
+\end{document}

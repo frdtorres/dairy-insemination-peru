@@ -1,0 +1,62 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Robustness checks: all specifications (dependent variable: log litres per cow per year)}
+\label{tab:robustness-full}
+\begin{tabular}{llrrr}
+\toprule
+Specification & Term & Log points (SE) & Effect (\%) & N \\
+\midrule
+Any technique 2015--2025 (no 2021: not asked) & Any technique & 0.284 (0.015) & 32.9 & 53,264 \\
+Any technique 2015--2025 without 2019 & Any technique & 0.307 (0.016) & 35.9 & 48,626 \\
+Any technique 2015--2018 (without 2019) & Any technique & 0.279 (0.019) & 32.2 & 20,266 \\
+Any technique 2022--2025, common controls & Any technique & 0.325 (0.026) & 38.3 & 28,229 \\
+Any technique x 2022+ (question change) & Any technique & 0.280 (0.016) & 32.3 & 53,264 \\
+ & Any technique $\times$ 2022+ & 0.009 (0.028) & 0.9 & 53,264 \\
+AI \& sires, 2022 only (old design) & AI & 0.204 (0.071) & 22.6 & 4,175 \\
+ & Improved sires & 0.228 (0.048) & 25.7 & 4,175 \\
+AI \& sires, 2023--2025 (new design) & AI & 0.251 (0.043) & 28.5 & 23,868 \\
+ & Improved sires & 0.266 (0.031) & 30.5 & 23,868 \\
+AI \& sires x 2023+ (design break) & AI & 0.253 (0.058) & 28.8 & 28,229 \\
+ & Improved sires & 0.250 (0.044) & 28.4 & 28,229 \\
+ & AI $\times$ 2023+ & 0.010 (0.067) & 1.0 & 28,229 \\
+ & Sires $\times$ 2023+ & 0.009 (0.053) & 0.9 & 28,229 \\
+Old vs recent AI, 2022 only, dept FE & Old vs recent AI & 0.308 (0.126) & 36.1 & 482 \\
+Old vs recent AI, 2023--2025, dept FE & Old vs recent AI & 0.188 (0.103) & 20.7 & 3,242 \\
+AI \& sires, round 2022 & AI & 0.204 (0.071) & 22.6 & 4,175 \\
+ & Improved sires & 0.228 (0.048) & 25.7 & 4,175 \\
+AI \& sires, round 2023 & AI & 0.140 (0.050) & 15.0 & 6,575 \\
+ & Improved sires & 0.164 (0.041) & 17.9 & 6,575 \\
+AI \& sires, round 2024 & AI & 0.274 (0.094) & 31.5 & 8,217 \\
+ & Improved sires & 0.303 (0.064) & 35.4 & 8,217 \\
+AI \& sires, round 2025 & AI & 0.155 (0.063) & 16.8 & 8,568 \\
+ & Improved sires & 0.406 (0.062) & 50.1 & 8,568 \\
+Trim 5--95 within round & AI & 0.253 (0.035) & 28.8 & 25,992 \\
+ & Improved sires & 0.209 (0.020) & 23.3 & 25,992 \\
+Global 1--99 trim, pooled rounds & AI & 0.262 (0.039) & 30.0 & 28,344 \\
+ & Improved sires & 0.254 (0.025) & 29.0 & 28,344 \\
+Unweighted (reference) & AI & 0.207 (0.019) & 23.0 & 28,229 \\
+ & Improved sires & 0.246 (0.013) & 27.9 & 28,229 \\
+Extended controls (experience, land, sown pasture, improved females) & AI & 0.232 (0.036) & 26.1 & 28,187 \\
+ & Improved sires & 0.081 (0.034) & 8.5 & 28,187 \\
+Adding log cows milked & AI & 0.243 (0.036) & 27.5 & 28,229 \\
+ & Improved sires & 0.255 (0.025) & 29.0 & 28,229 \\
+Adding dry--season NDVI and frost days (district) & AI & 0.259 (0.036) & 29.5 & 28,229 \\
+ & Improved sires & 0.256 (0.026) & 29.2 & 28,229 \\
+ & Dry-season NDVI & $-$0.528 (0.501) & $-$41.0 & 28,229 \\
+ & Frost days (per year) & $-$0.002 (0.001) & $-$0.2 & 28,229 \\
+Altitude bands, point altitude only (2023--2025) & AI, $<$2,300 m & 0.181 (0.097) & 19.9 & 23,868 \\
+ & AI, 2,300--3,500 m & 0.152 (0.066) & 16.4 & 23,868 \\
+ & AI, $>$3,500 m & 0.302 (0.058) & 35.2 & 23,868 \\
+ & Sires, $<$2,300 m & 0.107 (0.078) & 11.3 & 23,868 \\
+ & Sires, 2,300--3,500 m & 0.237 (0.038) & 26.7 & 23,868 \\
+ & Sires, $>$3,500 m & 0.332 (0.047) & 39.4 & 23,868 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item District and year FE and controls of Table \ref{tab:differential} unless stated; weighted except where noted; SE clustered by PSU within round; 2021 did not ask about genetics. Source: INEI, ENA; authors' estimates.
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}

@@ -1,0 +1,83 @@
+% Resumen gráfico del Paper 1. Se compila con R/22_resumen_grafico.R.
+% 130 mm de ancho (legible a 13 cm, como pide la revista), Helvetica, paleta Okabe-Ito.
+\documentclass[border=1.5mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}
+\sansmath
+\usepackage{fontawesome5}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{positioning,arrows.meta,shadows.blur,calc,fit,backgrounds}
+\input{../../manuscript/tables_prelim/cifras.tex}
+
+\definecolor{oiazul}{HTML}{0072B2}
+\definecolor{oiverde}{HTML}{009E73}
+\definecolor{oinaranja}{HTML}{E69F00}
+\definecolor{oirojo}{HTML}{D55E00}
+\definecolor{tinta}{HTML}{263238}
+\newcommand{\tit}[2]{{\bfseries\fontsize{8}{9.5}\selectfont\color{#1}#2}}
+
+\begin{document}
+\fontsize{7.5}{9}\selectfont
+\begin{tikzpicture}[
+  caja/.style={draw=#1, line width=0.6pt, fill=white, rounded corners=1.5mm,
+               blur shadow={shadow blur steps=6, shadow xshift=0.35mm, shadow yshift=-0.35mm, shadow opacity=25},
+               inner sep=1.6mm, text=tinta, align=center},
+  flecha/.style={-{Latex[length=2.2mm,width=1.8mm]}, line width=0.9pt, draw=tinta!70},
+  titulo/.style={font=\bfseries\fontsize{8}{9.5}\selectfont, text=#1}
+]
+
+% ---- 1. Datos ----
+\node[caja=oiazul, text width=34mm, minimum height=54mm] (datos) {
+  \tit{oiazul}{\faDatabase\ \ Survey microdata}\\[1mm]
+  \includegraphics[width=24mm]{ga_mapa.png}\\[0.6mm]
+  11 rounds, 2014--2025\\
+  \cnMilkFarms{} dairy farms\\[0.6mm]
+  {\color{oiazul}\faSatellite}\ altitude, NDVI, frost};
+
+% ---- 2. Métodos ----
+\node[caja=oinaranja, text width=26mm, minimum height=54mm, right=6mm of datos] (met) {
+  \tit{oinaranja}{\faCogs\ \ Processing}\\[1.2mm]
+  Harmonised\\ survey designs\\[1.6mm]
+  {\color{oinaranja}\Large\faTree}\\[0.3mm]
+  Causal forests\\[1.2mm]
+  {\color{oinaranja}\Large\faCalculator}\\[0.3mm]
+  Fixed effects,\\ propensity scores};
+
+% ---- 3. Resultado ----
+\node[caja=oirojo, text width=52mm, minimum height=54mm, right=6mm of met, anchor=west] (res) {};
+\node[titulo=oirojo, anchor=north, align=center] at ($(res.north)+(0,-1.8mm)$)
+  {\faTint\ \ More milk per cow\\[-0.3mm]{\fontsize{7}{8}\selectfont\mdseries\color{tinta}the longer insemination has been used}};
+% Barras: diferencial de rendimiento (efectos fijos) por años de uso. Se dibujan a mano en TikZ
+% para controlar posición y tono; el tono se intensifica con los años para que "crece con el
+% tiempo" se lea sin texto. Los valores vienen de ga_valores.tex (R/22_resumen_grafico.R).
+\input{ga_valores.tex}
+\begin{scope}[shift={($(res.south west)+(9mm,13mm)$)}, y=0.78mm]
+  \foreach \k/\v/\etq/\tono in {0/\gaA/0--2/25, 1/\gaB/3--5/50, 2/\gaC/6--10/75, 3/\gaD/11+/100} {
+    \pgfmathsetmacro{\xx}{\k*11.5}
+    \fill[oiazul!\tono, rounded corners=0.6mm] (\xx mm,0) rectangle ++(8.5mm,\v);
+    \node[anchor=south, font=\bfseries\fontsize{9}{10}\selectfont, text=tinta] at (\xx mm+4.25mm,\v) {+\pgfmathprintnumber[fixed,precision=0]{\v}\%};
+    \node[anchor=north, font=\fontsize{7.5}{9}\selectfont, text=tinta] at (\xx mm+4.25mm,-0.6) {\etq};
+  }
+  \draw[line width=0.6pt, tinta] (-1.5mm,0) -- (44.5mm,0);
+  \node[anchor=north, font=\fontsize{7.5}{9}\selectfont, text=tinta] at (21.5mm,-5.2) {Years of insemination use};
+\end{scope}
+\node[anchor=south east, font=\fontsize{6}{7}\selectfont, text=tinta!65] at ($(res.south east)+(-1.5mm,1.2mm)$)
+  {Fixed-effects estimates};
+
+% ---- Flechas ----
+\draw[flecha] (datos.east) -- (met.west);
+\draw[flecha] (met.east) -- (res.west);
+
+% ---- Mensaje ----
+\node[fill=tinta, text=white, rounded corners=1.2mm, inner sep=1.6mm, text width=131.5mm, align=center,
+      anchor=north west, font=\fontsize{7.5}{9}\selectfont]
+  at ($(datos.south west)+(0,-2.5mm)$)
+  {Adopters produced \textbf{\cdifAIfepct--\ccfAIATTpct\% more milk per cow}, and the gain grew with years of use
+   (\cmatfeApct\% at 0--2 years, \cmatfeDpct\% at 11+ years, fixed effects).
+   Breeding programmes should be evaluated over several years.};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Doubly robust estimates of the yield differential associated with artificial insemination, ENA 2022--2025}
+\label{tab:aipw}
+\begin{tabular}{lrrr}
+\toprule
+Estimator & Log points & Effect (\%) & 95\% CI (\%) \\
+\midrule
+AIPW, ATT & 0.260 & 29.7 & [18.3, 42.1] \\
+ & (0.047) &  &  \\[1pt]
+IPWRA, ATT & 0.285 & 32.9 & [22.9, 43.8] \\
+ & (0.040) &  &  \\[1pt]
+AIPW, ATE & 0.327 & 38.7 & [27.5, 51.0] \\
+ & (0.043) &  &  \\[1pt]
+IPWRA, ATE & 0.343 & 40.8 & [31.6, 50.7] \\
+ & (0.035) &  &  \\[1pt]
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item ATT/ATE: average effect on adopters/all producers; logit propensity trimmed to [0.01, 0.99]; SE from 200 PSU-cluster bootstrap replications. n = 28,334; adopters = 3,722. Source: INEI, ENA; authors' estimates.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

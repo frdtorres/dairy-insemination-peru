@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Conditional yield differential associated with genetic improvement}
+\label{tab:differential}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) \\
+\midrule
+Artificial insemination & 0.207 & 0.261 & 0.362 &  &  &  &  \\
+ & (0.019) & (0.036) & (0.035) &  &  &  &  \\[1pt]
+Improved sires & 0.246 & 0.257 & 0.287 &  &  &  &  \\
+ & (0.013) & (0.026) & (0.028) &  &  &  &  \\[1pt]
+Any genetic technique &  &  &  & 0.293 & 0.314 & 0.232 & 0.250 \\
+ &  &  &  & (0.013) & (0.025) & (0.015) & (0.016) \\[1pt]
+Controls & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+Observations & 28,229 & 28,229 & 28,370 & 28,229 & 28,229 & 24,904 & 24,904 \\
+Weighted & No & Yes & Design & No & Yes & No & Yes \\
+Fixed effects & D, Y & D, Y & Dp, R, Y & D, Y & D, Y & D, Y & D, Y \\
+Rounds & 2022--25 & 2022--25 & 2022--25 & 2022--25 & 2022--25 & 2015--19 & 2015--19 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item Dependent variable: log litres per cow per year (log points, SE clustered by PSU within round). D = district, Dp = department, R = natural region, Y = year; (3) full survey design; (6)--(7) single genetic question, no data on concentrate, milking or records. Controls listed in Table \ref{tab:differential-full}. Source: INEI, ENA; authors' estimates.
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}

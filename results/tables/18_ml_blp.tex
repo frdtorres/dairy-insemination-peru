@@ -1,0 +1,38 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Best linear projection of the conditional effect on producer and territorial characteristics (log points)}
+\label{tab:ml-blp}
+\begin{tabular}{lrr}
+\toprule
+ & Artificial insemination & Any technique \\
+\midrule
+Intercept & 0.329 & 0.328 \\
+ & (0.383) & (0.221) \\[1pt]
+Altitude (1,000 m) & 0.081 & 0.039 \\
+ & (0.102) & (0.050) \\[1pt]
+Cattle (log head) & $-$0.052 & $-$0.032 \\
+ & (0.062) & (0.036) \\[1pt]
+Stores forage & 0.156 & 0.107 \\
+ & (0.168) & (0.078) \\[1pt]
+Concentrate feed & $-$0.051 & 0.116 \\
+ & (0.134) & (0.100) \\[1pt]
+Coast & 0.339 & 0.015 \\
+ & (0.252) & (0.208) \\[1pt]
+Amazon & 0.231 & $-$0.141 \\
+ & (0.254) & (0.152) \\[1pt]
+Puno & $-$0.115 & 0.095 \\
+ & (0.254) & (0.107) \\[1pt]
+Dry-season NDVI & $-$0.405 & $-$0.281 \\
+ & (0.364) & (0.247) \\[1pt]
+Frost days per year & $-$0.001 & $-$0.001 \\
+ & (0.001) & (0.001) \\[1pt]
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item Doubly robust scores of the causal forests (grf); region reference: highlands. Source: INEI, ENA; authors' estimates.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

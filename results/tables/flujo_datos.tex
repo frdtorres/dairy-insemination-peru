@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{threeparttable}
+\caption{Data flow from the INEI files to the estimation samples, by survey round (number of records)}
+\label{tab:dataflow}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+Step & 2014 & 2015 & 2016 & 2017 & 2018 & 2019 & 2021 & 2022 & 2023 & 2024 & 2025 & Total \\
+\midrule
+\parbox[t]{3.3cm}{\raggedright 1. Rows in chapter 400B (livestock by-products)} & 23,549 & 24,882 & 26,393 & 26,919 & 25,610 & 24,927 & 24,544 & 22,987 & 26,071 & 32,414 & 32,163 & 290,459 \\
+\parbox[t]{3.3cm}{\raggedright 2. Cow-milk producers, one row per farm} & 5,495 & 5,594 & 5,660 & 5,567 & 5,250 & 5,037 & 4,863 & 4,442 & 6,888 & 8,876 & 9,156 & 66,828 \\
+\parbox[t]{3.3cm}{\raggedright 3. Linked to chapter 500AB (practices)} & 5,494 & 5,594 & 5,660 & 5,566 & 5,249 & 5,037 & 4,863 & 4,442 & 6,888 & 8,876 & 9,156 & 66,825 \\
+\parbox[t]{3.3cm}{\raggedright 4. Natural persons with strata, PSU and weight} & 5,271 & 5,312 & 5,250 & 5,160 & 4,861 & 4,657 & 4,863 & 4,442 & 6,888 & 8,540 & 8,831 & 64,075 \\
+\parbox[t]{3.3cm}{\raggedright 5. Yield defined (milk output, cows milked)} & -- & 5,312 & 5,250 & 5,160 & 4,861 & 4,657 & 4,863 & 4,442 & 6,888 & 8,540 & 8,831 & 58,804 \\
+\parbox[t]{3.3cm}{\raggedright 6. Yield within 1st--99th percentile of round} & -- & 5,246 & 5,201 & 5,107 & 4,801 & 4,636 & 4,772 & 4,354 & 6,803 & 8,433 & 8,780 & 58,133 \\
+\parbox[t]{3.3cm}{\raggedright 7. Genetic-improvement question asked} & -- & 5,246 & 5,201 & 5,107 & 4,801 & 4,636 & -- & 4,354 & 6,803 & 8,433 & 8,780 & 53,361 \\
+\parbox[t]{3.3cm}{\raggedright 8. Complete controls, 2015--2019 model} & -- & 5,246 & 5,201 & 5,107 & 4,801 & 4,636 & -- & -- & -- & -- & -- & 24,991 \\
+\parbox[t]{3.3cm}{\raggedright 9. Complete controls, 2022--2025 models} & -- & -- & -- & -- & -- & -- & -- & 4,354 & 6,803 & 8,433 & 8,780 & 28,370 \\
+\parbox[t]{3.3cm}{\raggedright \quad of which AI adopters with years of use} & -- & -- & -- & -- & -- & -- & -- & 482 & 881 & 1,180 & 1,182 & 3,725 \\
+\parbox[t]{3.3cm}{\raggedright 11. Altitude measured at the sample point} & -- & 5,246 & 5,200 & 5,100 & 4,801 & -- & -- & -- & 6,803 & 8,433 & 8,780 & 44,363 \\
+\parbox[t]{3.3cm}{\raggedright 12. With farm-gate milk price (sellers)} & -- & 1,770 & 1,789 & 1,835 & 1,652 & 1,639 & 1,755 & 1,806 & 2,826 & 3,640 & 3,776 & 22,488 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item No ENA in 2020. Records are farms except in step 1; companies (separate frame) dropped in step 4. 2014 has no milk output; 2021 did not ask about genetics. Step 11: INEI 2014--18, SRTM 2023--25. Source: INEI, ENA; authors' estimates.
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}

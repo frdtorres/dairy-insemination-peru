@@ -1,0 +1,44 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Econometric and causal machine-learning estimates of the yield differential, ENA 2022--2025}
+\label{tab:mlcomparison}
+\begin{tabular}{lllrr}
+\toprule
+Technique & Estimator & Target & Log points & Effect (\%) [95\% CI] \\
+\midrule
+AI & Fixed effects (1) & Conditional & 0.207 & 23.0 \\
+ &  &  & (0.019) & [18.4, 27.7] \\[1pt]
+ & Weighted fixed effects (2) & Conditional & 0.261 & 29.8 \\
+ &  &  & (0.036) & [20.9, 39.3] \\[1pt]
+ & Survey design, department FE (3) & Conditional & 0.362 & 43.7 \\
+ &  &  & (0.035) & [34.0, 54.0] \\[1pt]
+ & AIPW & ATT & 0.260 & 29.7 \\
+ &  &  & (0.047) & [18.3, 42.1] \\[1pt]
+ & IPWRA & ATT & 0.285 & 32.9 \\
+ &  &  & (0.040) & [22.9, 43.8] \\[1pt]
+ & Causal forest & ATT & 0.326 & 38.6 \\
+ &  &  & (0.045) & [26.9, 51.3] \\[1pt]
+ & AIPW & ATE & 0.327 & 38.7 \\
+ &  &  & (0.043) & [27.5, 51.0] \\[1pt]
+ & IPWRA & ATE & 0.343 & 40.8 \\
+ &  &  & (0.035) & [31.6, 50.7] \\[1pt]
+ & Causal forest & ATE & 0.356 & 42.8 \\
+ &  &  & (0.056) & [28.0, 59.2] \\[1pt]
+Any technique & Fixed effects (4) & Conditional & 0.293 & 34.0 \\
+ &  &  & (0.013) & [30.6, 37.5] \\[1pt]
+ & Weighted fixed effects (5) & Conditional & 0.314 & 36.8 \\
+ &  &  & (0.025) & [30.2, 43.8] \\[1pt]
+ & Causal forest & ATT & 0.364 & 43.9 \\
+ &  &  & (0.033) & [34.7, 53.6] \\[1pt]
+ & Causal forest & ATE & 0.330 & 39.1 \\
+ &  &  & (0.029) & [31.4, 47.2] \\[1pt]
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item AI = artificial insemination; ATT/ATE: effect on adopters/all producers. Numbers in parentheses refer to Table \ref{tab:differential}; causal forests: grf, 2,000 trees, survey weights, PSU clusters, doubly robust scores. n = 28,333. Estimates by years of use in Tables \ref{tab:maturation} and \ref{tab:mlcomparison-full}. Source: INEI, ENA; authors' estimates.
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}

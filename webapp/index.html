@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leche y genética en el Perú — ENA 2021-2025</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="panel">
+    <header>
+      <h1>Leche y genética en el Perú</h1>
+      <p class="sub">Encuesta Nacional Agropecuaria, rondas 2021 a 2025</p>
+    </header>
+
+    <section class="control">
+      <label>Territorio</label>
+      <div class="segmento" id="nivel">
+        <button data-valor="departamentos" class="activo">Departamento</button>
+        <button data-valor="provincias">Provincia</button>
+      </div>
+    </section>
+
+    <section class="control">
+      <label for="indicador">Indicador</label>
+      <select id="indicador"></select>
+      <p class="nota" id="definicion"></p>
+    </section>
+
+    <section class="control">
+      <label>Leyenda</label>
+      <div id="leyenda"></div>
+      <label class="check"><input type="checkbox" id="basemap"> Fondo de mapa (necesita internet)</label>
+    </section>
+
+    <section class="control" id="detalle">
+      <label>Detalle</label>
+      <p class="nota">Pasa el cursor o haz clic en el mapa.</p>
+    </section>
+
+    <footer>
+      <p>Estimaciones con el diseño muestral de cada ronda. Las provincias con menos de
+      30 productores encuestados se muestran rayadas: el dato existe pero no es firme.</p>
+      <p>Fuente: INEI, ENA 2021-2025. Límites del geoservidor de la IDE INEI.</p>
+    </footer>
+  </aside>
+  <main id="mapa"></main>
+</div>
+<script src="vendor/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

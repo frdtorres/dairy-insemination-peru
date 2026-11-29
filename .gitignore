@@ -1,0 +1,43 @@
+# Microdatos del INEI y bases derivadas a nivel de finca: públicos en el portal del INEI,
+# no se redistribuyen aquí (ver data/README.md y data/raw/MANIFEST.tsv para reconstruirlos).
+data/raw/*
+!data/raw/MANIFEST.tsv
+data/processed/
+data/geo/
+data/external/geo/
+# Altitud en los puntos de muestreo: ubica segmentos de la encuesta; no se publica.
+data/external/altitud/
+
+# Manuscrito e informe del curso: inéditos hasta su publicación.
+manuscript/
+informe/
+Informe_*.pdf
+archive/
+medir.*
+
+# Logos institucionales (derechos de sus titulares).
+assets/
+webapp/finesi.png
+gee/upload/logo_*
+
+# Versiones pesadas o intermedias de figuras (se regeneran con los scripts).
+results/figures/archive_v*/
+results/figures/*.tiff
+results/figures/*.eps
+results/logs/
+R/archive_v1/
+
+# Compilación de LaTeX y temporales.
+src/tikz/*.aux
+src/tikz/*.log
+src/tikz/*.fls
+src/tikz/*.fdb_latexmk
+src/tikz/*.png
+*.Rout
+.Rhistory
+.RData
+*.tar.gz
+*.o
+*.so
+.claude/
+__pycache__/
