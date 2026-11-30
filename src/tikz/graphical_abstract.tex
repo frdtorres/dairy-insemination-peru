@@ -6,7 +6,7 @@
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage{sansmath}
 \sansmath
-\usepackage{fontawesome5}
+\usepackage{fontawesome6}
 \usepackage{graphicx}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
@@ -40,7 +40,7 @@
 
 % ---- 2. Métodos ----
 \node[caja=oinaranja, text width=26mm, minimum height=54mm, right=6mm of datos] (met) {
-  \tit{oinaranja}{\faCogs\ \ Processing}\\[1.2mm]
+  \tit{oinaranja}{\faGears\ \ Processing}\\[1.2mm]
   Harmonised\\ survey designs\\[1.6mm]
   {\color{oinaranja}\Large\faTree}\\[0.3mm]
   Causal forests\\[1.2mm]
@@ -50,7 +50,7 @@
 % ---- 3. Resultado ----
 \node[caja=oirojo, text width=52mm, minimum height=54mm, right=6mm of met, anchor=west] (res) {};
 \node[titulo=oirojo, anchor=north, align=center] at ($(res.north)+(0,-1.8mm)$)
-  {\faTint\ \ About 20--30\% more milk per cow\\[-0.3mm]{\fontsize{7}{8}\selectfont\mdseries\color{tinta}within districts, with no rise over years of use}};
+  {\faCow\ \ About 20--30\% more milk per cow\\[-0.3mm]{\fontsize{7}{8}\selectfont\mdseries\color{tinta}within districts, with no rise over years of use}};
 % Barras: IPWRA con efectos fijos de distrito por años de uso, con IC 95 %; triángulos: el
 % mismo estimador con departamento. Valores de ga_valores.tex (R/22_resumen_grafico.R).
 \input{ga_valores.tex}
