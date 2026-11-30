@@ -1,6 +1,6 @@
-# Years of artificial insemination use and milk-yield gains on Peruvian dairy farms
+# Years of artificial insemination use and milk yield on Peruvian dairy farms
 
-Code, derived estimates and figures for the study **"Years of artificial insemination use and milk-yield gains on Peruvian dairy farms"**
+Code, derived estimates and figures for the study **"Years of artificial insemination use and milk yield on Peruvian dairy farms"**
 (manuscript submitted to *Information Processing in Agriculture*).
 
 **Authors:** Richar Andre Vilca-Solorzano ([ORCID 0009-0003-2385-5263](https://orcid.org/0009-0003-2385-5263)),
@@ -79,8 +79,8 @@ Code: MIT License (see `LICENSE`). Derived estimates and figures: CC BY 4.0.
 
 ---
 
-**Resumen en español.** *Años de uso de la inseminación artificial y ganancia de rendimiento lechero
-en fincas del Perú.* Este repositorio contiene el código, las estimaciones y las figuras del estudio
+**Resumen en español.** *Años de uso de la inseminación artificial y rendimiento lechero en fincas
+del Perú.* Este repositorio contiene el código, las estimaciones y las figuras del estudio
 sobre cómo cambia la ganancia de leche por vaca según los años de uso de la inseminación artificial,
 con microdatos de la Encuesta Nacional Agropecuaria (INEI, 2014–2025), covariables de teledetección
 de Google Earth Engine y bosques causales. Los microdatos del INEI no se redistribuyen: se descargan
