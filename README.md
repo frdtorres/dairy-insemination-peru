@@ -41,6 +41,7 @@ R/                 numbered R scripts, run in order by R/00_run_all.R
   09-14            differential, maturation, heterogeneity, decomposition, return, robustness
   15-23            figures and tables (R/estilo_figuras.R holds the common style)
 src/gee/           Python scripts for Google Earth Engine (altitude, NDVI, frost)
+src/figuras_py/    Python (matplotlib) scripts for Figures 3-6; run src/figuras_py/todo.py
 src/tikz/          TikZ sources of the workflow diagram and graphical abstract
 gee/               Earth Engine viewer (app_visor.js) and field dictionary
 webapp/            stand-alone Leaflet version of the viewer
