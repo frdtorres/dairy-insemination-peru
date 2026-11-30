@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below. Once the article is published, please cite the article."
+type: software
+title: "Years of artificial insemination use and milk yield on Peruvian dairy farms"
+abstract: >-
+  Code, derived estimates and figures for a study of the milk-yield differential
+  associated with artificial insemination and its years of use on Peruvian dairy
+  farms, using eleven rounds (2014-2025) of the National Agricultural Survey (ENA)
+  of INEI, Google Earth Engine covariates and causal forests.
+authors:
+  - family-names: Vilca-Solorzano
+    given-names: Richar Andre
+    affiliation: Universidad Nacional del Altiplano de Puno
+    orcid: "https://orcid.org/0009-0003-2385-5263"
+  - family-names: Torres-Cruz
+    given-names: Fred
+    affiliation: Universidad Nacional Agraria La Molina
+    orcid: "https://orcid.org/0000-0003-0834-6834"
+repository-code: "https://github.com/Andre031222/dairy-insemination-peru"
+license: MIT
+keywords:
+  - artificial insemination
+  - dairy
+  - milk yield
+  - Peru
+  - ENA
+  - causal forests
+  - Google Earth Engine

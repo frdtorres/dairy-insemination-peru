@@ -48,7 +48,9 @@ w("")
 w("- ", R.version.string, "; grf ", as.character(packageVersion("grf")), ", fixest ", as.character(packageVersion("fixest")),
   ", survey ", as.character(packageVersion("survey")), ", data.table ", as.character(packageVersion("data.table")),
   ", haven ", as.character(packageVersion("haven")), ", nnet ", as.character(packageVersion("nnet")),
-  ", ggplot2 ", as.character(packageVersion("ggplot2")), ", faperu ", as.character(packageVersion("faperu")), ". ",
+  ", ggplot2 ", as.character(packageVersion("ggplot2")),
+  # faperu es una librería interna y opcional (solo la usa 08_ para una comprobación)
+  if (requireNamespace("faperu", quietly = TRUE)) paste0(", faperu ", as.character(packageVersion("faperu"))), ". ",
   "Earth Engine: earthengine-api del entorno `06.-TiticacaTransparency_S2Landsat/.venv`, proyecto black-display-445217-p3.")
 w("- Microdatos ENA del INEI (portal de microdatos, <https://proyectos.inei.gob.pe/microdatos/>), copiados del caché central el 28/11/2026. ",
   "Fecha de modificación de los archivos en el caché (la que traen los ZIP del INEI o la de descarga; el caché no guarda otra fecha): ",

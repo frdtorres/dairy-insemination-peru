@@ -40,7 +40,9 @@ R/                 numbered R scripts, run in order by R/00_run_all.R
   01-06            milk-producer base, practices, descriptives, territorial indicators, viewer export
   07-08            remote-sensing covariates and analytic file
   09-14            differential, maturation, heterogeneity, decomposition, return, robustness
-  15-23            figures and tables (R/estilo_figuras.R holds the common style)
+  15-24            figures and tables (R/estilo_figuras.R holds the common style)
+  25-26            revision analyses: district fixed effects, heaping of years of use,
+                   sensitivity to unobserved confounding (E-value, Oster's delta)
 src/gee/           Python scripts for Google Earth Engine (altitude, NDVI, frost)
 src/figuras_py/    Python (matplotlib) scripts for Figures 3-6; run src/figuras_py/todo.py
 src/tikz/          TikZ sources of the workflow diagram and graphical abstract
@@ -59,9 +61,11 @@ docs/              design notes: survey harmonisation, figure guide, journal req
    400B, 500AB, 700, 800, 900 and the spatial base, rounds 2014–2019 and 2021–2025) from the INEI
    portal <https://proyectos.inei.gob.pe/microdatos/> into `data/raw/ENA/<year>/`. The manifest gives
    the expected file names and SHA-256 checksums.
-2. **Software.** R 4.6 with `data.table`, `haven`, `survey`, `fixest`, `grf`, `nnet`, `sf`, `ggplot2`,
-   `patchwork`, `ggrepel`, `ggspatial` and `scales`. Python 3 with `earthengine-api`, `geopandas`
-   and `rasterio` for the Earth Engine covariates (an Earth Engine project is needed).
+2. **Software.** R 4.6 with `data.table`, `haven`, `survey`, `fixest`, `grf`, `nnet`, `sf`, `dplyr`,
+   `ggplot2`, `patchwork`, `ggrepel`, `ggspatial`, `rnaturalearth`, `ragg` and `scales`
+   (`RhpcBLASctl` is optional). Python 3 with `matplotlib`, `numpy`, `pandas` and `Pillow` for
+   Figures 3-6, and `earthengine-api` for the Earth Engine covariates (an Earth Engine project is
+   needed; set `PYTHON_EE` to the Python interpreter that has it).
 3. **Run** `Rscript R/00_run_all.R` from the repository root. Each script states in its header what
    it reads, what it writes and how long it takes. Seeds are fixed and `sessionInfo()` is saved.
 
@@ -73,7 +77,8 @@ at the survey sampling points is not published because it locates survey segment
 Microdata: Instituto Nacional de Estadística e Informática (INEI), *Encuesta Nacional Agropecuaria*,
 rounds 2014–2019 and 2021–2025, <https://proyectos.inei.gob.pe/microdatos/>.
 
-If you use this code, please cite the article once published; until then, cite this repository.
+If you use this code, please cite the article once published; until then, cite this repository
+(GitHub's **Cite this repository** button uses `CITATION.cff`).
 
 ## License
 

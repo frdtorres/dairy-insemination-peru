@@ -27,8 +27,8 @@ FIG   <- "results/figures"
 LOG   <- "results/logs"
 
 if (!dir.exists(ENA)) {
-  stop("No encuentro ", ENA, ". Corre los scripts desde la raíz del proyecto ",
-       "(14.-PeruDairy_Genetics_Yield_ENA) y revisa data/README.md.")
+  stop("No encuentro ", ENA, ". Corre los scripts desde la raíz del repositorio ",
+       "(la carpeta que contiene README.md y R/) y revisa data/README.md.")
 }
 for (d in c(OUT, TAB, FIG, LOG)) dir.create(d, showWarnings = FALSE, recursive = TRUE)
 
