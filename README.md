@@ -11,8 +11,8 @@ Universidad Nacional del Altiplano de Puno, and Fred Torres-Cruz
 
 ## What the study does
 
-Peru promotes artificial insemination on smallholder dairy farms, but how the yield gain evolves after
-adoption had not been measured. Since 2022 the National Agricultural Survey (ENA) of the National
+Peru promotes artificial insemination on smallholder dairy farms, but its association with milk yield
+had not been measured with national data. Since 2022 the National Agricultural Survey (ENA) of the National
 Institute of Statistics and Informatics (INEI) records how many years each farm has used each practice.
 This repository:
 
@@ -26,8 +26,10 @@ This repository:
 4. **Publishes a decision-support viewer** with 13 design-based dairy indicators by department and
    province: <https://black-display-445217-p3.projects.earthengine.app/view/leche-genetica-peru>.
 
-Main result: adopters produced 23–39% more milk per cow than comparable farms, and the gain grew with
-years of use (about 5% with up to two years and 33% with eleven or more, fixed effects).
+Main result: within districts, adopters produced about 20–30% more milk per cow than comparable
+non-adopters. Department-level controls inflate the differential to about 30–44% (territorial
+confounding), and the differential does not grow with years of use once district controls are used;
+recalled years of use are heaped on multiples of five.
 
 ![Study area](results/figures/fig_mapa_peru.png)
 
@@ -81,7 +83,7 @@ Code: MIT License (see `LICENSE`). Derived estimates and figures: CC BY 4.0.
 
 **Resumen en español.** *Años de uso de la inseminación artificial y rendimiento lechero en fincas
 del Perú.* Este repositorio contiene el código, las estimaciones y las figuras del estudio
-sobre cómo cambia la ganancia de leche por vaca según los años de uso de la inseminación artificial,
+sobre el diferencial de leche por vaca asociado a la inseminación artificial y a sus años de uso,
 con microdatos de la Encuesta Nacional Agropecuaria (INEI, 2014–2025), covariables de teledetección
 de Google Earth Engine y bosques causales. Los microdatos del INEI no se redistribuyen: se descargan
 del portal oficial siguiendo `data/raw/MANIFEST.tsv`.

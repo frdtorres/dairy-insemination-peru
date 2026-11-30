@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{threeparttable}
+\caption{Maturation profile of the AI differential with propensity scores controlling for department or district, ENA 2022--2025}
+\label{tab:gps-district}
+\begin{tabular}{lrrrr}
+\toprule
+Years since adoption & Multinomial GPS, Dept. & Binary IPWRA, Dept. & Binary IPWRA, District & n bin (District) \\
+\midrule
+0-2 & 25.7 & 20.4 & 23.2 &   522 \\
+ & (0.055) & (0.089) & (0.096) &  \\[2pt]
+3-5 & 38.5 & 36.5 & 27.7 &   974 \\
+ & (0.054) & (0.054) & (0.051) &  \\[2pt]
+6-10 & 41.2 & 30.7 & 16.2 & 1,033 \\
+ & (0.055) & (0.049) & (0.053) &  \\[2pt]
+11+ & 47.3 & 36.1 & 18.3 & 1,174 \\
+ & (0.062) & (0.051) & (0.062) &  \\[2pt]
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item Effect in per cent relative to non-adopters (SE of the log coefficient in parentheses). Multinomial GPS: Table \ref{tab:maturation}. Binary IPWRA: one logit per bin against non-adopters with department or district and round fixed effects, ATT odds weights times the expansion factor, and weighted regression with the same fixed effects and controls; with district FE only districts where the bin and non-adopters coexist are used. SE from 200 cluster bootstrap replications. Source: INEI, Encuesta Nacional Agropecuaria; authors' estimates.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

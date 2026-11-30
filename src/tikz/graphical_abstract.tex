@@ -10,7 +10,7 @@
 \usepackage{graphicx}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-\usetikzlibrary{positioning,arrows.meta,shadows.blur,calc,fit,backgrounds}
+\usetikzlibrary{positioning,arrows.meta,shadows.blur,calc,fit,backgrounds,shapes.geometric}
 \input{../../manuscript/tables_prelim/cifras.tex}
 
 \definecolor{oiazul}{HTML}{0072B2}
@@ -35,7 +35,7 @@
   \tit{oiazul}{\faDatabase\ \ Survey microdata}\\[1mm]
   \includegraphics[width=24mm]{ga_mapa.png}\\[0.6mm]
   11 rounds, 2014--2025\\
-  \cnMilkFarms{} dairy farms\\[0.6mm]
+  \cnMilkFarms{} farm records\\[0.6mm]
   {\color{oiazul}\faSatellite}\ altitude, NDVI, frost};
 
 % ---- 2. Métodos ----
@@ -50,23 +50,28 @@
 % ---- 3. Resultado ----
 \node[caja=oirojo, text width=52mm, minimum height=54mm, right=6mm of met, anchor=west] (res) {};
 \node[titulo=oirojo, anchor=north, align=center] at ($(res.north)+(0,-1.8mm)$)
-  {\faTint\ \ More milk per cow\\[-0.3mm]{\fontsize{7}{8}\selectfont\mdseries\color{tinta}the longer insemination has been used}};
-% Barras: diferencial de rendimiento (efectos fijos) por años de uso. Se dibujan a mano en TikZ
-% para controlar posición y tono; el tono se intensifica con los años para que "crece con el
-% tiempo" se lea sin texto. Los valores vienen de ga_valores.tex (R/22_resumen_grafico.R).
+  {\faTint\ \ About 20--30\% more milk per cow\\[-0.3mm]{\fontsize{7}{8}\selectfont\mdseries\color{tinta}within districts, with no rise over years of use}};
+% Barras: IPWRA con efectos fijos de distrito por años de uso, con IC 95 %; triángulos: el
+% mismo estimador con departamento. Valores de ga_valores.tex (R/22_resumen_grafico.R).
 \input{ga_valores.tex}
-\begin{scope}[shift={($(res.south west)+(9mm,13mm)$)}, y=0.78mm]
-  \foreach \k/\v/\etq/\tono in {0/\gaA/0--2/25, 1/\gaB/3--5/50, 2/\gaC/6--10/75, 3/\gaD/11+/100} {
+\begin{scope}[shift={($(res.south west)+(9mm,14mm)$)}, y=0.55mm]
+  \foreach \k/\v/\lo/\hi/\dep/\etq in {0/\gaA/\gaLoA/\gaHiA/\gaDepA/0--2, 1/\gaB/\gaLoB/\gaHiB/\gaDepB/3--5,
+                                       2/\gaC/\gaLoC/\gaHiC/\gaDepC/6--10, 3/\gaD/\gaLoD/\gaHiD/\gaDepD/11+} {
     \pgfmathsetmacro{\xx}{\k*11.5}
-    \fill[oiazul!\tono, rounded corners=0.6mm] (\xx mm,0) rectangle ++(8.5mm,\v);
-    \node[anchor=south, font=\bfseries\fontsize{9}{10}\selectfont, text=tinta] at (\xx mm+4.25mm,\v) {+\pgfmathprintnumber[fixed,precision=0]{\v}\%};
-    \node[anchor=north, font=\fontsize{7.5}{9}\selectfont, text=tinta] at (\xx mm+4.25mm,-0.6) {\etq};
+    \fill[oiazul!70, rounded corners=0.6mm] (\xx mm,0) rectangle ++(8.5mm,\v);
+    \draw[tinta, line width=0.5pt] (\xx mm+4.25mm,\lo) -- (\xx mm+4.25mm,\hi)
+      (\xx mm+3.2mm,\lo) -- (\xx mm+5.3mm,\lo) (\xx mm+3.2mm,\hi) -- (\xx mm+5.3mm,\hi);
+    \node[fill=oirojo, draw=white, line width=0.3pt, regular polygon, regular polygon sides=3,
+          inner sep=0pt, minimum size=2.2mm] at (\xx mm+7.6mm,\dep) {};
+    \node[anchor=south, font=\bfseries\fontsize{8}{9}\selectfont, text=white, fill=oiazul!70, inner sep=0.4mm] at (\xx mm+4.25mm,1.5)
+      {+\pgfmathprintnumber[fixed,precision=0]{\v}\%};
+    \node[anchor=north, font=\fontsize{7.5}{9}\selectfont, text=tinta] at (\xx mm+4.25mm,-1) {\etq};
   }
   \draw[line width=0.6pt, tinta] (-1.5mm,0) -- (44.5mm,0);
-  \node[anchor=north, font=\fontsize{7.5}{9}\selectfont, text=tinta] at (21.5mm,-5.2) {Years of insemination use};
+  \node[anchor=north, font=\fontsize{7.5}{9}\selectfont, text=tinta] at (21.5mm,-6.8) {Years of insemination use};
 \end{scope}
-\node[anchor=south east, font=\fontsize{6}{7}\selectfont, text=tinta!65] at ($(res.south east)+(-1.5mm,1.2mm)$)
-  {Fixed-effects estimates};
+\node[anchor=south west, font=\fontsize{6}{7}\selectfont, text=tinta!75, align=left] at ($(res.south west)+(1.5mm,1.2mm)$)
+  {{\color{oiazul!70}\faSquare}\ district controls (95\% CI)\quad {\color{oirojo}\faCaretUp}\ department controls};
 
 % ---- Flechas ----
 \draw[flecha] (datos.east) -- (met.west);
@@ -76,8 +81,8 @@
 \node[fill=tinta, text=white, rounded corners=1.2mm, inner sep=1.6mm, text width=131.5mm, align=center,
       anchor=north west, font=\fontsize{7.5}{9}\selectfont]
   at ($(datos.south west)+(0,-2.5mm)$)
-  {Adopters produced \textbf{\cdifAIfepct--\ccfAIATTpct\% more milk per cow}, and the gain grew with years of use
-   (\cmatfeApct\% at 0--2 years, \cmatfeDpct\% at 11+ years, fixed effects).
-   Breeding programmes should be evaluated over several years.};
+  {Within districts, adopters produced \textbf{about 20--30\% more milk per cow} than comparable farms.
+   Coarser department controls inflate the differential, and recalled years of use are heaped on multiples of five.
+   Survey evaluations of breeding programmes need fine territorial controls.};
 \end{tikzpicture}
 \end{document}

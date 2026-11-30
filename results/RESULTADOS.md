@@ -1,8 +1,139 @@
 # Resultados del Paper 1: cifras clave para el manuscrito
 
-Generado por `R/17_resultados_md.R` el 29/11/2026 07:37 (hora de Lima). No editar a mano: se reescribe en cada corrida de `R/00_run_all.R`.
+Generado por `R/17_resultados_md.R` el 29/11/2026 19:45 (hora de Lima). No editar a mano: se reescribe en cada corrida de `R/00_run_all.R`.
 
 Convenciones: el resultado es log(litros por vaca y año), recortado al 1-99 dentro de cada ronda. Los coeficientes están en puntos logarítmicos; el porcentaje es 100·(exp(b) − 1). EE = error estándar agrupado por UPM dentro de ronda, salvo que se diga bootstrap. "FE" = efectos fijos de distrito y año; "ponderado" = factor de expansión. Solo personas naturales (las empresas son otro marco muestral). Son diferenciales condicionales en cortes transversales, no efectos causales.
+
+# Revisión: análisis nuevos (nov. 2026)
+
+Respuesta a la revisión independiente. Script `R/25_revision.R` (B = 200 réplicas bootstrap por UPM dentro de ronda, bosques de 2 000 árboles, semilla fija); decisiones en `docs/DECISIONES_ROBUSTEZ.md`. Tabla resumen: `25_resumen_robustez.csv` / `.tex` (`tab:robust-new`).
+
+## R1. Confusión territorial: distrito en vez de departamento (`25_geo_distrito.csv`, `tab:geo-district`)
+
+Propensión logit con efectos fijos de distrito y ronda (`feglm`), modelos de resultado por brazo con efectos fijos de distrito y ronda, en los distritos con adoptantes y no adoptantes (18 672 productores, 3 703 de 3 722 adoptantes de IA). El bosque recibe Y.hat y W.hat de esos modelos (ajuste cruzado por UPM).
+
+| Estimador | Departamento (actual) | Distrito (nuevo) |
+|---|---|---|
+| AIPW ATT | 29,7 % [IC 95 %: 18,3 a 42,1 %] | 20,6 % [IC 95 %: 6,1 a 37,1 %] |
+| IPWRA ATT | 32,9 % [IC 95 %: 22,9 a 43,8 %] | 22,9 % [IC 95 %: 12,8 a 33,8 %] |
+| Bosque causal ATT | 38,6 % [IC 95 %: 26,9 a 51,3 %] | 9,1 % [IC 95 %: -11,2 a 34,0 %] |
+| AIPW ATE | 38,7 % [IC 95 %: 27,5 a 51,0 %] | 20,1 % [IC 95 %: 9,5 a 31,7 %] |
+| IPWRA ATE | 40,8 % [IC 95 %: 31,6 a 50,7 %] | 25,7 % [IC 95 %: 17,4 a 34,6 %] |
+| Bosque causal ATE | 42,8 % [IC 95 %: 28,0 a 59,2 %] | 19,0 % [IC 95 %: -10,0 a 57,3 %] |
+
+Referencia: regresión con efectos fijos de distrito 23,0 % (sin ponderar) y 29,8 % (ponderada); diseño completo con departamento 43,7 %. El mismo MCO ponderado con efectos fijos de departamento da 43,7 %: la distancia entre 23-30 % y 44 % viene del control geográfico, no del estimador.
+
+Tramos de años, IPWRA ATT con un logit por tramo (`25_gps_tramos_distrito.csv`, `tab:gps-district`):
+
+| Tramo | GPS multinomial, depto. (10_) | IPWRA binario, depto. | IPWRA binario, distrito |
+|---|---|---|---|
+| 0-2 | 25,7 % [IC 95 %: 13,0 a 39,9 %] | 20,4 % [IC 95 %: 1,1 a 43,4 %] | 23,2 % [IC 95 %: 1,9 a 48,8 %] |
+| 3-5 | 38,5 % [IC 95 %: 24,5 a 54,0 %] | 36,5 % [IC 95 %: 22,8 a 51,8 %] | 27,7 % [IC 95 %: 15,5 a 41,2 %] |
+| 6-10 | 41,2 % [IC 95 %: 26,7 a 57,4 %] | 30,7 % [IC 95 %: 18,7 a 43,9 %] | 16,2 % [IC 95 %: 4,7 a 29,1 %] |
+| 11+ | 47,3 % [IC 95 %: 30,4 a 66,5 %] | 36,1 % [IC 95 %: 23,2 a 50,3 %] | 18,3 % [IC 95 %: 4,7 a 33,7 %] |
+
+## R2. Solo controles previos a la adopción (`25_preadopcion.csv`, `tab:preadoption`)
+
+Previos: log del hato, log(1 + años en la actividad), efectos fijos de distrito y ronda. Completa: además forraje, concentrado, sales, ordeño, registros, rotación, vacunas, asistencia, asociación, crédito y reproductores.
+
+| Término | Completa, FE | Completa, ponderado | Previos + reproductores, FE | Previos + reproductores, ponderado | Solo previos, FE | Solo previos, ponderado |
+|---|---|---|---|---|---|---|
+| IA (binaria) | 23,0 % (0,019) | 29,8 % (0,036) | 29,2 % (0,019) | 36,0 % (0,039) | 42,5 % (0,019) | 49,0 % (0,035) |
+| IA 0-2 años | 5,2 % (0,037) | 19,6 % (0,099) | 8,1 % (0,037) | 21,6 % (0,102) | 17,8 % (0,037) | 30,8 % (0,101) |
+| IA 3-5 años | 21,9 % (0,030) | 35,5 % (0,051) | 27,1 % (0,030) | 41,3 % (0,054) | 39,4 % (0,030) | 54,9 % (0,057) |
+| IA 6-10 años | 26,5 % (0,028) | 28,1 % (0,043) | 31,9 % (0,028) | 33,4 % (0,044) | 46,5 % (0,028) | 48,9 % (0,045) |
+| IA 11+ años | 32,7 % (0,027) | 32,3 % (0,045) | 42,2 % (0,028) | 43,4 % (0,045) | 57,4 % (0,027) | 56,0 % (0,046) |
+
+- Diseño completo con departamento y controles previos + reproductores: 51,5 % [IC 95 %: 40,9 a 63,0 %] (frente a 43,7 % con la especificación completa).
+
+## R3. Superposición: recorte de la propensión a [0,05; 0,95] (`25_superposicion_recorte.csv`, `tab:overlap-trim`)
+
+- Logit (AIPW/IPWRA), departamento: 52,1 % bajo 0,05 y 0,1 % sobre 0,95; se recorta el 52,2 % de los productores y el 7,6 % de los adoptantes.
+- Logit (AIPW/IPWRA), distrito: 45,1 % bajo 0,05 y 0,9 % sobre 0,95; se recorta el 46,0 % de los productores y el 12,1 % de los adoptantes.
+- Causal forest W.hat, departamento: 46,3 % bajo 0,05 y 0,0 % sobre 0,95; se recorta el 46,3 % de los productores y el 6,2 % de los adoptantes.
+- Causal forest W.hat, distrito: 45,7 % bajo 0,05 y 1,4 % sobre 0,95; se recorta el 47,1 % de los productores y el 17,1 % de los adoptantes.
+
+| Estimador | Depto., sin recorte | Depto., recortado | Distrito, sin recorte | Distrito, recortado |
+|---|---|---|---|---|
+| AIPW ATT | 29,7 % [IC 95 %: 18,3 a 42,1 %] | 31,4 % [IC 95 %: 20,3 a 43,5 %] | 20,6 % [IC 95 %: 6,1 a 37,1 %] | 24,0 % [IC 95 %: 9,3 a 40,8 %] |
+| IPWRA ATT | 32,9 % [IC 95 %: 22,9 a 43,8 %] | 32,7 % [IC 95 %: 22,2 a 44,2 %] | 22,9 % [IC 95 %: 12,8 a 33,8 %] | 23,6 % [IC 95 %: 13,4 a 34,7 %] |
+| Bosque causal ATT | 38,6 % [IC 95 %: 26,9 a 51,3 %] | 37,9 % [IC 95 %: 25,6 a 51,5 %] | 9,1 % [IC 95 %: -11,2 a 34,0 %] | 30,5 % [IC 95 %: 14,7 a 48,5 %] |
+| AIPW ATE | 38,7 % [IC 95 %: 27,5 a 51,0 %] | 36,0 % [IC 95 %: 25,7 a 47,2 %] | 20,1 % [IC 95 %: 9,5 a 31,7 %] | 25,2 % [IC 95 %: 13,8 a 37,6 %] |
+| IPWRA ATE | 40,8 % [IC 95 %: 31,6 a 50,7 %] | 35,7 % [IC 95 %: 25,7 a 46,5 %] | 25,7 % [IC 95 %: 17,4 a 34,6 %] | 24,9 % [IC 95 %: 15,4 a 35,3 %] |
+| Bosque causal ATE | 42,8 % [IC 95 %: 28,0 a 59,2 %] | 42,7 % [IC 95 %: 29,4 a 57,3 %] | 19,0 % [IC 95 %: -10,0 a 57,3 %] | 46,9 % [IC 95 %: 17,3 a 84,0 %] |
+
+- Estimandos defendibles: el **ATT** (la propensión de los adoptantes no llega a 1) y el **ATE recortado** (población de superposición). El ATE sin recortar extrapola a casi la mitad de la muestra con propensión < 0,05 y no debe ser cifra principal.
+
+## R4. Amontonamiento de los años declarados (`25_anios_distribucion.csv`, `25_amontonamiento.csv`, `tab:years-heaping`, `tab:heaping`)
+
+- 54,3 % de los adoptantes de IA declara exactamente 5, 10, 15 o 20 años (5: 16,9 %; 10: 20,4 %; 15: 8,1 %; 20: 8,9 %). Índice tipo Whipple (3-32 años) = 363 (100 sin amontonamiento, 500 todo en múltiplos de 5).
+
+| Especificación | Tramo 1 | Tramo 2 | Tramo 3 | Tramo 4 |
+|---|---|---|---|---|
+| Tramos originales, FE | 0-2: 5,2 % (0,037; n = 525) | 3-5: 21,9 % (0,030; n = 978) | 6-10: 26,5 % (0,028; n = 1040) | 11+: 32,7 % (0,027; n = 1182) |
+| Tramos originales, ponderado | 0-2: 19,6 % (0,099; n = 525) | 3-5: 35,5 % (0,051; n = 978) | 6-10: 28,1 % (0,043; n = 1040) | 11+: 32,3 % (0,045; n = 1182) |
+| Tramos 0-3, 4-7, 8-12, 13+, FE | 0-3: 7,4 % (0,032; n = 727) | 4-7: 25,5 % (0,032; n = 908) | 8-12: 25,2 % (0,027; n = 970) | 13+: 33,0 % (0,028; n = 1120) |
+| Tramos 0-3, 4-7, 8-12, 13+, ponderado | 0-3: 28,3 % (0,079; n = 727) | 4-7: 30,5 % (0,046; n = 908) | 8-12: 27,9 % (0,041; n = 970) | 13+: 32,1 % (0,045; n = 1120) |
+| Originales sin 5, 10, 15, 20, FE | 0-2: 5,9 % (0,037; n = 525) | 3-5: 14,7 % (0,047; n = 349) | 6-10: 22,6 % (0,051; n = 281) | 11+: 27,1 % (0,037; n = 549) |
+| Originales sin 5, 10, 15, 20, ponderado | 0-2: 21,1 % (0,100; n = 525) | 3-5: 33,1 % (0,085; n = 349) | 6-10: 19,0 % (0,078; n = 281) | 11+: 26,2 % (0,060; n = 549) |
+| Originales sin múltiplos de 5, FE | 0-2: 5,4 % (0,037; n = 525) | 3-5: 14,2 % (0,047; n = 349) | 6-10: 22,0 % (0,051; n = 281) | 11+: 23,6 % (0,048; n = 264) |
+| Originales sin múltiplos de 5, ponderado | 0-2: 20,9 % (0,102; n = 525) | 3-5: 33,0 % (0,085; n = 349) | 6-10: 18,7 % (0,079; n = 281) | 11+: 19,6 % (0,069; n = 264) |
+| Alternativos sin 5, 10, 15, 20, FE | 0-3: 8,0 % (0,032; n = 727) | 4-7: 24,5 % (0,056; n = 279) | 8-12: 16,0 % (0,048; n = 211) | 13+: 27,2 % (0,040; n = 487) |
+| Alternativos sin 5, 10, 15, 20, ponderado | 0-3: 28,7 % (0,079; n = 727) | 4-7: 20,1 % (0,071; n = 279) | 8-12: 12,8 % (0,079; n = 211) | 13+: 24,9 % (0,063; n = 487) |
+
+## R5. Recorte del rendimiento en 03_ (`03_rendimiento.csv`, `03_rendimiento_recorte_comparacion.csv`)
+
+`R/03_descriptivos.R` recorta ahora al 1-99 de cada ronda (antes, global). Rendimiento medio por ronda, por ronda frente a global (L/vaca/año): 2015: 778 frente a 776 (0,3 %); 2016: 786 frente a 776 (1,3 %); 2017: 765 frente a 767 (-0,3 %); 2018: 794 frente a 789 (0,6 %); 2019: 1 004 frente a 1 007 (-0,3 %); 2021: 787 frente a 802 (-1,9 %); 2022: 820 frente a 853 (-3,9 %); 2023: 778 frente a 786 (-1,0 %); 2024: 840 frente a 831 (1,1 %); 2025: 963 frente a 961 (0,2 %). La mayor diferencia es -3,9 % en 2022. Los modelos (08_ en adelante) ya usaban el recorte por ronda: no cambia ningún coeficiente. Se regeneró `fig_series`.
+
+## R6. Retorno al precio de los adoptantes y como rango (`13_retorno_rango.csv`, `tab:returns-range`)
+
+- Precio de los adoptantes de IA que venden: S/ 1,434 por litro (todos los vendedores: S/ 1,522).
+- IA, FE, unweighted (lower bound): 190 L/vaca/año; S/ 272 por vaca y año [217; 327]; S/ 815 por unidad con 3 vacas en ordeño [651; 980].
+- IA, FE, weighted (upper bound): 245 L/vaca/año; S/ 352 por vaca y año [243; 460]; S/ 1 055 por unidad con 3 vacas en ordeño [730; 1 380].
+- Reproductores, FE, unweighted (lower bound): 216 L/vaca/año; S/ 340 por vaca y año [300; 379]; S/ 679 por unidad con 2 vacas en ordeño [600; 758].
+- Reproductores, FE, weighted (upper bound): 227 L/vaca/año; S/ 356 por vaca y año [277; 436]; S/ 713 por unidad con 2 vacas en ordeño [554; 871].
+
+## R7. Flujo de datos y tamaños de muestra (`flujo_datos.csv`, `flujo_n_estimadores.csv`)
+
+- Paso 07 corregido: 2014 sí pregunta mejoramiento genético (P501A_16), pero su capítulo 400B no trae producción de leche, así que ningún registro de 2014 llega al paso 5; 2021 no pregunta genética.
+- Step 9: complete controls (svyglm, survey design): 28 370.
+- FE regressions (district + year): singletons dropped: 28 229 (141 menos).
+- AIPW / IPWRA / GPS: drop farms without altitude band: 28 334 (36 menos).
+- Causal forest: also drop farms without NDVI or frost data: 28 333 (37 menos).
+- Step 10: AI adopters with years since adoption: 3 725.
+- AI adopters in the AIPW sample (altitude available): 3 722 (3 menos).
+- Old vs recent, department FE: singleton department dropped: 3 724 (1 menos).
+- Old vs recent, district FE: singleton districts dropped: 3 507 (218 menos).
+
+## R8. Error estándar: UPM repetidas y nivel de agrupación (`25_errores_estandar.csv`, `25_upm_repetidas.csv`, `tab:clusters`)
+
+- 2015-2019: 2 514 UPM; 1 805 (71,8 %) aparecen en dos o más rondas.
+- 2022-2025: 12 038 UPM; 0 (0,0 %) aparecen en dos o más rondas.
+- 2015-2025: 14 259 UPM; 1 856 (13,0 %) aparecen en dos o más rondas.
+- AI, 2022-2025, FE, agrupado por PSU within round (12 038 grupos): EE 0,019 (1,0 veces el EE por UPM-ronda), 23,0 % [IC 95 %: 18,4 a 27,7 %].
+- AI, 2022-2025, FE, agrupado por PSU (across rounds) (12 038 grupos): EE 0,019 (1,0 veces el EE por UPM-ronda), 23,0 % [IC 95 %: 18,4 a 27,7 %].
+- AI, 2022-2025, FE, agrupado por District (1 496 grupos): EE 0,021 (1,1 veces el EE por UPM-ronda), 23,0 % [IC 95 %: 17,9 a 28,3 %].
+- AI, 2022-2025, FE weighted, agrupado por PSU within round (12 038 grupos): EE 0,036 (1,0 veces el EE por UPM-ronda), 29,8 % [IC 95 %: 20,9 a 39,3 %].
+- AI, 2022-2025, FE weighted, agrupado por PSU (across rounds) (12 038 grupos): EE 0,036 (1,0 veces el EE por UPM-ronda), 29,8 % [IC 95 %: 20,9 a 39,3 %].
+- AI, 2022-2025, FE weighted, agrupado por District (1 496 grupos): EE 0,037 (1,0 veces el EE por UPM-ronda), 29,8 % [IC 95 %: 20,7 a 39,5 %].
+- Any technique, 2015-2019, FE, agrupado por PSU within round (6 266 grupos): EE 0,015 (1,0 veces el EE por UPM-ronda), 26,1 % [IC 95 %: 22,5 a 29,8 %].
+- Any technique, 2015-2019, FE, agrupado por PSU (across rounds) (2 514 grupos): EE 0,016 (1,1 veces el EE por UPM-ronda), 26,1 % [IC 95 %: 22,3 a 30,0 %].
+- Any technique, 2015-2019, FE, agrupado por District (1 125 grupos): EE 0,017 (1,2 veces el EE por UPM-ronda), 26,1 % [IC 95 %: 21,9 a 30,4 %].
+- Any technique, 2015-2019, FE weighted, agrupado por PSU within round (6 266 grupos): EE 0,016 (1,0 veces el EE por UPM-ronda), 28,4 % [IC 95 %: 24,4 a 32,6 %].
+- Any technique, 2015-2019, FE weighted, agrupado por PSU (across rounds) (2 514 grupos): EE 0,017 (1,1 veces el EE por UPM-ronda), 28,4 % [IC 95 %: 24,1 a 32,8 %].
+- Any technique, 2015-2019, FE weighted, agrupado por District (1 125 grupos): EE 0,018 (1,1 veces el EE por UPM-ronda), 28,4 % [IC 95 %: 23,9 a 33,0 %].
+
+## Qué conclusión cambia
+
+1. **La cifra de 43,7 % (diseño completo, efectos fijos de departamento) no es defendible como diferencial principal.** Es confusión territorial: el MCO ponderado con departamento da lo mismo (43,7 %) y, al controlar por distrito, AIPW ATT 20,6 % [IC 95 %: 6,1 a 37,1 %] e IPWRA ATT 22,9 % [IC 95 %: 12,8 a 33,8 %] coinciden con la regresión con efectos fijos de distrito (23,0-29,8 %). Los ATT con departamento (29,7-38,6 %) y el bosque con departamento (ATE 42,8 %) sobrestiman. Rango defendible del diferencial de la IA: alrededor de 20-30 %.
+2. **El bosque causal con distrito es inestable sin recorte** (ATT 9,1 % [IC 95 %: -11,2 a 34,0 %]): las propensiones con efectos fijos de distrito llegan a 0 y 1. Recortado a [0,05; 0,95] da ATT 30,5 % [IC 95 %: 14,7 a 48,5 %], compatible con los demás. No conviene presentar el bosque como la estimación central.
+3. **Superposición.** Con propensión logit por departamento se recorta el 52,2 % de la muestra; el ATT cambia poco (29,7 a 31,4 % con departamento; 20,6 a 24,0 % con distrito). Reportar ATT y ATE recortado; el ATE sin recortar no.
+4. **Mediadores.** Con solo controles previos el diferencial sube (29,2 % sin ponderar y 36,0 % ponderado, con reproductores; 42,5 % y 49,0 % sin ellos). La especificación completa da, por tanto, un diferencial «neto» de prácticas que pueden ser canales de la IA; el diferencial total asociado está más cerca de 30-36 %. El signo y la significación no cambian.
+5. **Maduración: la conclusión se debilita.** Con efectos fijos sin ponderar el primer tramo es menor en todas las variantes (tramos originales 5,2 / 21,9 / 26,5 / 32,7 %; alternativos 7,4 / 25,5 / 25,2 / 33,0 %; sin 5, 10, 15, 20: 5,9 / 14,7 / 22,6 / 27,1 %). Pero ponderado el primer tramo ya no es menor (alternativos 28,3 / 30,5 / 27,9 / 32,1 %), y con propensión por distrito el perfil es plano o decreciente (IPWRA 23,2 / 27,7 / 16,2 / 18,3 %). Lo robusto es que los adoptantes recientes (0-3 años) muestran un diferencial menor en la estimación sin ponderar; un aumento sostenido con los años no se sostiene, y el amontonamiento (54,3 % en 5, 10, 15 y 20) impide leer la forma fina de la curva.
+6. **Retorno.** Al precio de los adoptantes de IA (S/ 1,43) el ingreso bruto adicional va de S/ 272 a S/ 352 por vaca y año (S/ 815 a S/ 1 055 por unidad con 3 vacas en ordeño); antes se citaba S/ 373 por vaca al precio de todos los vendedores.
+7. **Sin cambios:** el recorte por ronda en 03_ mueve la serie descriptiva como máximo 3,9 % y no toca los modelos; agrupar por distrito multiplica el EE por 1,0-1,2 y no cambia ninguna significación.
+
+---
 
 ## Software y datos
 
@@ -20,7 +151,7 @@ Convenciones: el resultado es log(litros por vaca y año), recortado al 1-99 den
 - Paso 4. Natural persons with complete design (strata, PSU, weight): 64 075 registros.
 - Paso 5. With milk output and cows milked (yield defined): 58 804 registros.
 - Paso 6. Yield within 1st-99th percentile of the round: 58 133 registros.
-- Paso 7. Genetic-improvement question asked (not 2014, 2021): 53 361 registros.
+- Paso 7. Genetic-improvement question answered (2014: asked, but no milk output; 2021: not asked): 53 361 registros.
 - Paso 8. Complete controls, 2015-2019 model (single genetic question): 24 991 registros.
 - Paso 9. Complete controls, 2022-2025 models (AI, sires, embryos): 28 370 registros.
 - Paso 10. of which AI adopters with years since adoption: 3 725 registros.
@@ -202,18 +333,21 @@ Regresiones RIF (`12_rif.csv`, `.tex`), efecto parcial incondicional:
 
 ## 7. Retorno bruto en soles (`13_retorno.csv`, `.tex`; precio en `13_precio.csv`)
 
-- Precio medio de la leche vendida 2022-2025: S/ 1,522 por litro (EE 0,012), 12 048 vendedores.
-- AI, Binary, FE weighted (Table differential col. 2): 245 L/vaca/año (EE 39), S/ 373 por vaca y año (EE 59), S/ 1 120 por unidad con 3 vacas (EE 176).
-- AI, Binary, AIPW ATT: 244 L/vaca/año (EE 50), S/ 372 por vaca y año (EE 76), S/ 1 116 por unidad con 3 vacas (EE 229).
-- AI, Years since adoption 0-2, FE weighted: 161 L/vaca/año (EE 97), S/ 246 por vaca y año (EE 148), S/ 737 por unidad con 3 vacas (EE 444).
-- AI, Years since adoption 3-5, FE weighted: 292 L/vaca/año (EE 57), S/ 445 por vaca y año (EE 86), S/ 1 335 por unidad con 3 vacas (EE 258).
-- AI, Years since adoption 6-10, FE weighted: 232 L/vaca/año (EE 45), S/ 353 por vaca y año (EE 69), S/ 1 059 por unidad con 3 vacas (EE 206).
-- AI, Years since adoption 11+, FE weighted: 266 L/vaca/año (EE 49), S/ 405 por vaca y año (EE 74), S/ 1 215 por unidad con 3 vacas (EE 223).
-- Improved sires, Binary, FE weighted (Table differential col. 2): 227 L/vaca/año (EE 26), S/ 346 por vaca y año (EE 39), S/ 691 por unidad con 2 vacas (EE 79).
-- Improved sires, Years since adoption 0-2, FE weighted: 151 L/vaca/año (EE 78), S/ 230 por vaca y año (EE 118), S/ 461 por unidad con 2 vacas (EE 236).
-- Improved sires, Years since adoption 3-5, FE weighted: 259 L/vaca/año (EE 39), S/ 395 por vaca y año (EE 59), S/ 790 por unidad con 2 vacas (EE 119).
-- Improved sires, Years since adoption 6-10, FE weighted: 205 L/vaca/año (EE 31), S/ 312 por vaca y año (EE 48), S/ 624 por unidad con 2 vacas (EE 95).
-- Improved sires, Years since adoption 11+, FE weighted: 242 L/vaca/año (EE 37), S/ 368 por vaca y año (EE 56), S/ 736 por unidad con 2 vacas (EE 112).
+- Precio medio de la leche vendida 2022-2025, todos los vendedores: S/ 1,522 por litro (EE 0,012), 12 048 vendedores.
+- Precio medio de la leche vendida 2022-2025, adoptantes de IA: S/ 1,434 por litro (EE 0,023), 2 630 vendedores.
+- Precio medio de la leche vendida 2022-2025, adoptantes de reproductores mejorados: S/ 1,569 por litro (EE 0,023), 5 374 vendedores.
+- Desde la revisión de nov. 2026 el retorno se valora al precio de los adoptantes de cada técnica.
+- AI, Binary, FE weighted (Table differential col. 2): 245 L/vaca/año (EE 39), S/ 352 por vaca y año (EE 55), S/ 1 055 por unidad con 3 vacas en ordeño (EE 166).
+- AI, Binary, AIPW ATT: 244 L/vaca/año (EE 50), S/ 351 por vaca y año (EE 72), S/ 1 052 por unidad con 3 vacas en ordeño (EE 216).
+- AI, Years since adoption 0-2, FE weighted: 161 L/vaca/año (EE 97), S/ 231 por vaca y año (EE 140), S/ 694 por unidad con 3 vacas en ordeño (EE 419).
+- AI, Years since adoption 3-5, FE weighted: 292 L/vaca/año (EE 57), S/ 419 por vaca y año (EE 81), S/ 1 258 por unidad con 3 vacas en ordeño (EE 243).
+- AI, Years since adoption 6-10, FE weighted: 232 L/vaca/año (EE 45), S/ 333 por vaca y año (EE 65), S/ 998 por unidad con 3 vacas en ordeño (EE 194).
+- AI, Years since adoption 11+, FE weighted: 266 L/vaca/año (EE 49), S/ 382 por vaca y año (EE 70), S/ 1 145 por unidad con 3 vacas en ordeño (EE 210).
+- Improved sires, Binary, FE weighted (Table differential col. 2): 227 L/vaca/año (EE 26), S/ 356 por vaca y año (EE 40), S/ 713 por unidad con 2 vacas en ordeño (EE 81).
+- Improved sires, Years since adoption 0-2, FE weighted: 151 L/vaca/año (EE 78), S/ 238 por vaca y año (EE 122), S/ 475 por unidad con 2 vacas en ordeño (EE 244).
+- Improved sires, Years since adoption 3-5, FE weighted: 259 L/vaca/año (EE 39), S/ 407 por vaca y año (EE 61), S/ 814 por unidad con 2 vacas en ordeño (EE 123).
+- Improved sires, Years since adoption 6-10, FE weighted: 205 L/vaca/año (EE 31), S/ 322 por vaca y año (EE 49), S/ 644 por unidad con 2 vacas en ordeño (EE 98).
+- Improved sires, Years since adoption 11+, FE weighted: 242 L/vaca/año (EE 37), S/ 379 por vaca y año (EE 58), S/ 759 por unidad con 2 vacas en ordeño (EE 115).
 - Base: rendimiento de no adoptantes 824 L/vaca/año (IA). **No se resta costo**: la ENA no pregunta el costo de la inseminación ni del reproductor; es ingreso bruto adicional, nominal.
 
 ## 8. Robustez (`14_robustez.csv`, `.tex`)
@@ -244,8 +378,8 @@ Regresiones RIF (`12_rif.csv`, `.tex`), efecto parcial incondicional:
 - AI & sires, round 2025, gen_repr: 0,406 (EE 0,062; p < 0,001), 50,1 %; n = 8 568.
 - Trim 5-95 within round, gen_ia: 0,253 (EE 0,035; p < 0,001), 28,8 %; n = 25 992.
 - Trim 5-95 within round, gen_repr: 0,209 (EE 0,020; p < 0,001), 23,3 %; n = 25 992.
-- Global 1-99 trim (as in 03_), gen_ia: 0,262 (EE 0,039; p < 0,001), 30,0 %; n = 28 344.
-- Global 1-99 trim (as in 03_), gen_repr: 0,254 (EE 0,025; p < 0,001), 29,0 %; n = 28 344.
+- Global 1-99 trim (pooled rounds), gen_ia: 0,262 (EE 0,039; p < 0,001), 30,0 %; n = 28 344.
+- Global 1-99 trim (pooled rounds), gen_repr: 0,254 (EE 0,025; p < 0,001), 29,0 %; n = 28 344.
 - Unweighted (reference), gen_ia: 0,207 (EE 0,019; p < 0,001), 23,0 %; n = 28 229.
 - Unweighted (reference), gen_repr: 0,246 (EE 0,013; p < 0,001), 27,9 %; n = 28 229.
 - Extended controls (experience, land, sown pasture, improved females), gen_ia: 0,232 (EE 0,036; p < 0,001), 26,1 %; n = 28 187.

@@ -154,7 +154,7 @@ escribir_tabla(t10a, "10_aipw.tex",
   caption = "Doubly robust estimates of the yield differential associated with artificial insemination, ENA 2022--2025",
   label = "tab:aipw",
   cab = "Estimator & Log points & Effect (\\%) & 95\\% CI (\\%) \\\\", alinear = "lrrr",
-  notas = paste("ATT/ATE: average effect on adopters/all producers; logit propensity trimmed to [0.01, 0.99];",
+  notas = paste("ATT/ATE: average differential on adopters/all producers; logit propensity trimmed to [0.01, 0.99];",
                 "SE from 200 PSU-cluster bootstrap replications. n = 28,334; adopters = 3,722."))
 
 # =============================================================================
@@ -304,10 +304,11 @@ escribir_tabla(t13, "13_retorno.tex",
   cab = c(" & Log & L cow$^{-1}$ & S/ cow$^{-1}$ & S/ farm$^{-1}$ \\\\",
           "Estimate & points & yr$^{-1}$ & yr$^{-1}$ & yr$^{-1}$ \\\\"),
   alinear = "lrrrr", sep = "3.5pt",
-  notas = sprintf(paste("Litres = non-adopter yield (%s; sires %s L) $\\times$ [exp(b) $-$ 1]; S/ %s per litre;",
-                        "farm = median cows milked (%d; %d). W-FE: weighted FE; delta-method SE; gross of costs."),
+  notas = sprintf(paste("Litres = non-adopter yield (%s; sires %s L) $\\times$ [exp(b) $-$ 1]; adopters' price S/ %s (sires S/ %s) per litre;",
+                        "farm = median cows in milk (%d; %d). W-FE: weighted FE; delta-method SE; gross of costs."),
                   fn(round(rt[tecnica == "AI", rend_base][1])), fn(round(rt[tecnica != "AI", rend_base][1])),
-                  f(rt$precio[1], 2), rt[tecnica == "AI", vacas_mediana][1], rt[tecnica != "AI", vacas_mediana][1]))
+                  f(rt[tecnica == "AI", precio][1], 2), f(rt[tecnica != "AI", precio][1], 2),
+                  rt[tecnica == "AI", vacas_mediana][1], rt[tecnica != "AI", vacas_mediana][1]))
 
 # =============================================================================
 # 14_cohortes: cohortes sintéticas (una columna)
@@ -330,7 +331,7 @@ rb <- r("14_robustez.csv")
 rb[, cel := c2(f(b), fe(ee))]
 esp_res <- c(`Unweighted (reference)` = "Unweighted",
              `Trim 5-95 within round` = "Trim at 5th--95th percentile within round",
-             `Global 1-99 trim (as in 03_)` = "Trim at 1st--99th percentile, pooled rounds",
+             `Global 1-99 trim (pooled rounds)` = "Trim at 1st--99th percentile, pooled rounds",
              `Extended controls (experience, land, sown pasture, improved females)` = "Extended controls (experience, land, sown pasture, improved females)",
              `Adding log cows milked` = "Adding log cows milked",
              `Adding dry-season NDVI and frost days (district)` = "Adding dry-season NDVI and frost days",
@@ -357,7 +358,7 @@ etq_term <- c(gen_any = "Any technique", `gen_any:post22` = "Any technique $\\ti
               `alt_banda::<2300 m:gen_ia` = "AI, $<$2,300 m", `alt_banda::2300-3500 m:gen_ia` = "AI, 2,300--3,500 m",
               `alt_banda::>3500 m:gen_ia` = "AI, $>$3,500 m", `alt_banda::<2300 m:gen_repr` = "Sires, $<$2,300 m",
               `alt_banda::2300-3500 m:gen_repr` = "Sires, 2,300--3,500 m", `alt_banda::>3500 m:gen_repr` = "Sires, $>$3,500 m")
-rb[, esp := gsub("&", "\\\\&", gsub("-", "--", sub(" \\(as in 03_\\)", ", pooled rounds", modelo)))]
+rb[, esp := gsub("&", "\\\\&", gsub("-", "--", sub(" \\(pooled rounds\\)", ", pooled rounds", modelo)))]
 rb[, primero := !duplicated(modelo)]
 # En la completa el error estándar va en la misma celda para que quepa en una página
 t14f <- rb[, .(a = fifelse(primero, esp, ""), t = etq_term[termino], b = paste0(f(b), " (", f(ee), ")"),
@@ -408,7 +409,7 @@ t18c <- rbindlist(lapply(c("AI", "Any technique"), function(k) {
         t = objetivo2, b = fila, c = efe)]
 }))
 cab18 <- "Technique & Estimator & Target & Log points & Effect (\\%) [95\\% CI] \\\\"
-nota18 <- paste("AI = artificial insemination; ATT/ATE: effect on adopters/all producers. Numbers in parentheses refer to Table \\ref{tab:differential}; causal forests: grf, 2,000 trees, survey weights,",
+nota18 <- paste("AI = artificial insemination; ATT/ATE: average differential on adopters/all producers. Numbers in parentheses refer to Table \\ref{tab:differential}; causal forests: grf, 2,000 trees, survey weights,",
                 "PSU clusters, doubly robust scores. n = 28,333.")
 escribir_tabla(t18c, "18_ml_comparacion.tex",
   caption = "Econometric and causal machine-learning estimates of the yield differential, ENA 2022--2025",
@@ -451,7 +452,7 @@ fl[, paso := as.integer(paso)]
 etq_fl <- c(`1` = "Rows in chapter 400B (livestock by-products)", `2` = "Cow-milk producers, one row per farm",
             `3` = "Linked to chapter 500AB (practices)", `4` = "Natural persons with strata, PSU and weight",
             `5` = "Yield defined (milk output, cows milked)", `6` = "Yield within 1st--99th percentile of round",
-            `7` = "Genetic-improvement question asked", `8` = "Complete controls, 2015--2019 model",
+            `7` = "Genetic-improvement question answered", `8` = "Complete controls, 2015--2019 model",
             `9` = "Complete controls, 2022--2025 models", `10` = "\\quad of which AI adopters with years of use",
             `11` = "Altitude measured at the sample point", `12` = "With farm-gate milk price (sellers)")
 anios <- sort(unique(fl$anio))
@@ -469,7 +470,12 @@ escribir_tabla(tfl_out, "flujo_datos.tex",
   cab = paste("Step &", paste(anios, collapse = " & "), "& Total \\\\"),
   alinear = paste0("l", strrep("r", length(anios) + 1)), ancho = "doble", sep = "2.2pt",
   notas = paste("No ENA in 2020. Records are farms except in step 1; companies (separate frame) dropped in step 4.",
-                "2014 has no milk output; 2021 did not ask about genetics. Step 11: INEI 2014--18, SRTM 2023--25."))
+                "2014 asked the genetic question but has no milk output; 2021 did not ask about genetics. Step 11: INEI 2014--18, SRTM 2023--25.",
+                if (file.exists(file.path(TAB, "flujo_n_estimadores.csv"))) {
+                  ne <- r("flujo_n_estimadores.csv")
+                  sprintf("Model samples: %s (survey design), %s (FE, singletons dropped), %s (propensity score, altitude needed), %s (causal forest); AI adopters %s, %s and %s.",
+                          fn(ne$n[1]), fn(ne$n[2]), fn(ne$n[3]), fn(ne$n[4]), fn(ne$n[5]), fn(ne$n[6]), fn(ne$n[7]))
+                } else ""))
 
 cat("tablas .tex:", paste(list.files(TAB, pattern = "\\.tex$"), collapse = " "), "\n")
 guardar_sesion("23_tablas_doble_columna")

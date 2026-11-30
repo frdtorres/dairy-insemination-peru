@@ -4,7 +4,8 @@
 # Qué hace : arma el resumen de cifras para quien redacta el manuscrito, con
 #            cada cifra, su error estándar y el archivo del que sale. Ninguna
 #            cifra se escribe a mano: todas se leen de results/tables/.
-# Lee      : results/tables/*.csv
+# Lee      : results/tables/*.csv (la sección de la revisión la arma
+#            R/17b_revision_md.R, que este script carga)
 # Escribe  : results/RESULTADOS.md
 # Tarda    : instantáneo
 # =============================================================================
@@ -31,6 +32,9 @@ w("Convenciones: el resultado es log(litros por vaca y año), recortado al 1-99 
   "\"ponderado\" = factor de expansión. Solo personas naturales (las empresas son otro marco muestral). ",
   "Son diferenciales condicionales en cortes transversales, no efectos causales.")
 w("")
+
+# ---- Revisión: análisis nuevos (R/25_revision.R y cambios en 03_, 13_, 16_) --
+if (file.exists(file.path(TAB, "25_resumen_robustez.csv"))) source("R/17b_revision_md.R", local = TRUE)
 
 # ---- Muestra ---------------------------------------------------------------
 fl <- r("flujo_datos.csv")
@@ -174,12 +178,18 @@ w("")
 rt <- r("13_retorno.csv"); pc <- r("13_precio.csv")
 w("## 7. Retorno bruto en soles (`13_retorno.csv`, `.tex`; precio en `13_precio.csv`)")
 w("")
-p <- pc[anio == "2022-2025"]
-w("- Precio medio de la leche vendida 2022-2025: S/ ", formatC(p$media, format = "f", digits = 3, decimal.mark = ","),
-  " por litro (EE ", formatC(p$ee, format = "f", digits = 3, decimal.mark = ","), "), ", n0(p$n_vendedores), " vendedores.")
+if (!"grupo" %in% names(pc)) pc[, grupo := "All sellers"]
+for (g in unique(pc[anio == "2022-2025", grupo])) {
+  p <- pc[anio == "2022-2025" & grupo == g]
+  w("- Precio medio de la leche vendida 2022-2025, ", c(`All sellers` = "todos los vendedores", `AI adopters` = "adoptantes de IA",
+                                                         `Improved sires` = "", `Improved sires adopters` = "adoptantes de reproductores mejorados")[[g]],
+    ": S/ ", formatC(p$media, format = "f", digits = 3, decimal.mark = ","),
+    " por litro (EE ", formatC(p$ee, format = "f", digits = 3, decimal.mark = ","), "), ", n0(p$n_vendedores), " vendedores.")
+}
+w("- Desde la revisión de nov. 2026 el retorno se valora al precio de los adoptantes de cada técnica.")
 for (i in seq_len(nrow(rt))) w("- ", rt$tecnica[i], ", ", rt$concepto[i], ": ", n0(rt$litros_vaca[i]), " L/vaca/año (EE ", n0(rt$ee_litros[i]),
                               "), S/ ", n0(rt$soles_vaca[i]), " por vaca y año (EE ", n0(rt$ee_soles[i]), "), S/ ", n0(rt$soles_ua[i]),
-                              " por unidad con ", rt$vacas_mediana[i], " vacas (EE ", n0(rt$ee_soles_ua[i]), ").")
+                              " por unidad con ", rt$vacas_mediana[i], " vacas en ordeño (EE ", n0(rt$ee_soles_ua[i]), ").")
 w("- Base: rendimiento de no adoptantes ", n0(rt$rend_base[1]), " L/vaca/año (IA). **No se resta costo**: la ENA no pregunta el costo de la inseminación ni del reproductor; es ingreso bruto adicional, nominal.")
 w("")
 

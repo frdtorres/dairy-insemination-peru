@@ -49,6 +49,9 @@ if (Sys.getenv("EXTRAER_SRTM") == "1") {
 for (s in c("R/08_base_analitica.R", "R/09_diferencial.R", "R/10_maduracion.R", "R/11_heterogeneidad.R",
             "R/12_descomposicion.R", "R/13_retorno.R", "R/14_robustez.R", "R/16_flujo_datos.R",
             "R/18_ml_causal.R",
+            # Análisis nuevos de la revisión (nov. 2026): distrito, mediadores,
+            # superposición, amontonamiento de años y errores estándar
+            "R/25_revision.R",
             # Figuras y tablas a dos columnas (elsarticle 5p): 15_ y 19_ leen también
             # las salidas del bosque (18_); 23_ reescribe los .tex de 08_ a 18_.
             "R/15_figuras_paper.R", "R/19_figuras_ml_flujo.R", "R/23_tablas_doble_columna.R", "R/24_figuras_v3.R",

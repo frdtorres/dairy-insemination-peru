@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{threeparttable}
+\caption{Doubly robust and causal-forest estimates of the AI yield differential controlling for department or for district, ENA 2022--2025}
+\label{tab:geo-district}
+\begin{tabular}{lrrrr}
+\toprule
+Estimator & Department FE & n (Dept.) & District FE & n (District) \\
+\midrule
+AIPW ATT & 29.7 & 28,334 & 20.6 & 18,672 \\
+ & [18.3, 42.1] &  & [6.1, 37.1] &  \\[2pt]
+IPWRA ATT & 32.9 & 28,334 & 22.9 & 18,672 \\
+ & [22.9, 43.8] &  & [12.8, 33.8] &  \\[2pt]
+CF ATT & 38.6 & 28,333 & 9.1 & 18,672 \\
+ & [26.9, 51.3] &  & [-11.2, 34.0] &  \\[2pt]
+AIPW ATE & 38.7 & 28,334 & 20.1 & 18,672 \\
+ & [27.5, 51.0] &  & [9.5, 31.7] &  \\[2pt]
+IPWRA ATE & 40.8 & 28,334 & 25.7 & 18,672 \\
+ & [31.6, 50.7] &  & [17.4, 34.6] &  \\[2pt]
+CF ATE & 42.8 & 28,333 & 19.0 & 18,672 \\
+ & [28.0, 59.2] &  & [-10.0, 57.3] &  \\[2pt]
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item Effect in per cent, 100[exp(b) $-$ 1], with 95\% confidence interval below. Department: logit propensity and arm-specific outcome models with department dummies (as in Table \ref{tab:aipw}); the causal forest uses department as an ordinal covariate. District: logit propensity with district and round fixed effects (fixest::feglm) and arm-specific outcome regressions with district and round fixed effects, estimated in the 560 districts that contain both adopters and non-adopters; the causal forest receives the outcome and propensity predictions of those models (5-fold cross-fitting by PSU) as Y.hat and W.hat. ATE in the district columns refers to farms in those districts (65.9\% of the sample, 99.5\% of AI adopters). Propensity bounded to [0.01, 0.99]; survey weights throughout. SE: 200 cluster bootstrap replications (AIPW, IPWRA) or grf doubly robust SE with PSU clusters (CF). Source: INEI, Encuesta Nacional Agropecuaria; authors' estimates.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

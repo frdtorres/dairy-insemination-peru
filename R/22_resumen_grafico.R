@@ -2,30 +2,31 @@
 # 22_resumen_grafico.R
 # Resumen gráfico (graphical abstract) para Information Processing in Agriculture.
 #
-# Qué lee  : results/tables/10_tramos.csv (diferencial por años de uso de la IA),
+# Qué lee  : results/tables/25_gps_tramos_distrito.csv (IPWRA por años de uso de la IA),
 #            results/figures/fig_mapa_peru.png (panel a, rendimiento por provincia) y
 #            manuscript/tables_prelim/cifras.tex (cifras del texto, de scripts/cifras.py).
-# Qué escribe: src/tikz/ga_tramos.dat, src/tikz/ga_mapa.png y
+# Qué escribe: src/tikz/ga_valores.tex, src/tikz/ga_mapa.png y
 #            results/figures/graphical_abstract.{pdf,eps,png,tiff}
 # Requisitos de la revista: horizontal, al menos 1 328 px de ancho, legible a 13 cm.
 #            Se dibuja a 130 mm de ancho con letra de 7 pt o más.
 # =============================================================================
 
-tr <- read.csv("results/tables/10_tramos.csv")
+# Las barras muestran el IPWRA binario por tramo con efectos fijos de distrito (la
+# estimación principal por años de uso); los triángulos, el mismo estimador con
+# departamento, para que se vea cuánto sube el diferencial con un control territorial grueso.
+tr <- read.csv("results/tables/25_gps_tramos_distrito.csv")
 orden <- c("0-2", "3-5", "6-10", "11+")
-serie <- function(mod) {
-  d <- tr[tr$tec == "AI" & tr$modelo == mod, ]
-  d <- d[match(orden, d$tramo), ]
-  data.frame(x = seq_along(orden), y = d$efecto_pct, lo = d$ic_inf_pct, hi = d$ic_sup_pct)
+serie <- function(g) {
+  d <- tr[tr$geo == g, ]
+  d[match(orden, d$tramo), ]
 }
-fe <- serie("AI, FE")
-fw <- serie("AI, FE weighted")
-dat <- data.frame(x = fe$x, fe = fe$y, fe_lo = fe$y - fe$lo, fe_hi = fe$hi - fe$y,
-                  fw = fw$y, fw_lo = fw$y - fw$lo, fw_hi = fw$hi - fw$y)
-write.table(round(dat, 2), "src/tikz/ga_tramos.dat", row.names = FALSE, quote = FALSE)
-# Valores de las barras del resumen gráfico (efectos fijos, en %).
-writeLines(c("% Generado por R/22_resumen_grafico.R desde results/tables/10_tramos.csv. No editar.",
-             sprintf("\\newcommand{\\ga%s}{%.1f}", c("A", "B", "C", "D"), dat$fe)),
+dis <- serie("ubigeo")
+dep <- serie("depto_cod")
+dat <- data.frame(tramo = orden, dis = dis$efecto_pct, lo = dis$ic_inf_pct, hi = dis$ic_sup_pct,
+                  dep = dep$efecto_pct)
+L <- function(pref, v) sprintf("\\newcommand{\\ga%s%s}{%.1f}", pref, c("A", "B", "C", "D"), v)
+writeLines(c("% Generado por R/22_resumen_grafico.R desde results/tables/25_gps_tramos_distrito.csv. No editar.",
+             L("", dat$dis), L("Lo", dat$lo), L("Hi", dat$hi), L("Dep", dat$dep)),
            "src/tikz/ga_valores.tex")
 
 # Panel a del mapa nacional, recortado para usarlo como miniatura.

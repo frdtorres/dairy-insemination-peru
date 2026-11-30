@@ -1,14 +1,15 @@
 """Figura fig_heterogeneidad: efecto de la IA por grupo de productores.
 
 Lee: results/tables/18_ml_grupos.csv (efecto del bosque causal de la IA por
-     grupo, n de fincas y de adoptantes), results/tables/18_ml_ate.csv (efecto
-     promedio del bosque, línea punteada), results/tables/11_heterogeneidad.csv
+     grupo, n de fincas y de adoptantes), results/tables/11_heterogeneidad.csv
      (efectos fijos ponderados por grupo: altitud, forraje y Puno).
 Escribe: results/figures/fig_heterogeneidad.{pdf,eps,png,tiff}.
 
 Puntos con IC 95 % del bosque causal por grupo, con encabezados de grupo en
 color; marcador hueco para los efectos fijos ponderados donde existen;
 columnas de n de fincas y de adoptantes de IA alineadas a la derecha.
+Sin línea del promedio del bosque: el ATE sin recortar y con departamento no
+es un estimando defendible; solo se comparan los grupos entre sí.
 """
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
@@ -17,9 +18,6 @@ import comun as C
 
 gr = C.tabla("18_ml_grupos.csv")
 gr = gr[gr["tecnica"] == "AI"].set_index(["dimension", "grupo"])
-ate = C.tabla("18_ml_ate.csv")
-ate = ate[(ate["modelo"] == "Causal forest, AI") & (ate["objetivo"] == "ATE")]
-ate = float(ate["efecto_pct"].iloc[0])
 het = C.tabla("11_heterogeneidad.csv")
 het = het[(het["tecnica"] == "AI") & (het["ponderado"].astype(str).str.upper()
                                       == "TRUE")]
@@ -64,11 +62,8 @@ ax.spines["left"].set_visible(False)
 ax.set_xticks([0, 20, 40, 60, 80, 100])
 C.guias(ax, "x")
 ax.axvline(0, color=C.GRIS_OSCURO, lw=0.6, zorder=1)
-ax.axvline(ate, color=C.GRIS_OSCURO, lw=0.7, ls=(0, (1.5, 1.5)), zorder=1)
-ax.text(ate + 1.2, -0.55, f"Average effect {C.pct(ate)}%", ha="left",
-        va="bottom", fontsize=7, color=C.GRIS_OSCURO)
-ax.set_xlabel("Yield gain of AI adopters over non-adopters (%), "
-              "causal forest, 95% CI")
+ax.set_xlabel("Yield differential associated with AI (%), "
+              "causal-forest group average, 95% CI")
 
 tf = ax.get_yaxis_transform()
 XLAB, XN, XA = -0.298, 1.13, 1.285
@@ -118,10 +113,8 @@ mano = [
            mec="white", mew=0.6, label="Causal forest (colour by group)"),
     Line2D([], [], color=C.GRIS, lw=0.6, marker="D", ms=3.2, mfc="white",
            mec=C.GRIS_OSCURO, mew=0.7, label="Fixed effects, weighted"),
-    Line2D([], [], color=C.GRIS_OSCURO, lw=0.7, ls=(0, (1.5, 1.5)),
-           label="Average effect, causal forest"),
 ]
-fig.legend(handles=mano, loc="upper left", bbox_to_anchor=(0.0, 1.0), ncol=3,
+fig.legend(handles=mano, loc="upper left", bbox_to_anchor=(0.0, 1.0), ncol=2,
            fontsize=7, columnspacing=1.6, borderaxespad=0.3)
 
 if __name__ == "__main__":

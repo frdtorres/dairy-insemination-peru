@@ -1,0 +1,429 @@
+% referencias_nuevas.bib -- Paper "Years of artificial insemination use and milk-yield gains
+% on Peruvian dairy farms" (Information Processing in Agriculture).
+% Creado el 29/11/2026. Cada entrada con DOI se descargo por negociacion de contenido en
+% doi.org (Crossref o DataCite) y se comprobo que el DOI resuelve. Las entradas sin DOI
+% (INEI, Natural Earth) llevan URL comprobada (HTTP 200) el 29/11/2026.
+% No repite claves de manuscript/references.bib (crump2009, solon2015, abadie2023,
+% farr2007, didan2021, munozsabater2021, gorelick2017 ya estan alli).
+% Ver docs/LITERATURA_REVISION.md para la frase del manuscrito donde va cada una.
+
+% =====================================================================
+% 1. CITAS DE DATOS (formato [dataset] de Elsevier)
+% =====================================================================
+
+% Sustituye a inei_ena (lista las rondas y el portal).
+@misc{inei_ena_series,
+  author = {{Instituto Nacional de Estad{\'i}stica e Inform{\'a}tica}},
+  title = {{Encuesta Nacional Agropecuaria (ENA): microdatos, rondas 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024 y 2025}},
+  howpublished = {Portal de microdatos del INEI, Lima, Per{\'u}},
+  year = {2026},
+  url = {https://proyectos.inei.gob.pe/microdatos/},
+  note = {[dataset] Encuesta 2014--2019 y 2021--2025 (no hubo ronda en 2020); m{\'o}dulos 100, 400A, 400B, 500AB, 700, 800 y 900. Consultado el 23 de noviembre de 2026},
+}
+
+@misc{inei_limites,
+  author = {{Instituto Nacional de Estad{\'i}stica e Inform{\'a}tica}},
+  title = {{L{\'i}mites distritales y departamentales del Per{\'u} (capas ig\_distrito e ig\_departamento)}},
+  howpublished = {Infraestructura de Datos Espaciales del INEI, Lima, Per{\'u}},
+  year = {2026},
+  url = {https://ide.inei.gob.pe/},
+  note = {[dataset] Archivos ig\_distrito.geojson e ig\_departamento.geojson. Consultado el 28 de noviembre de 2026. Verificar la fecha de la versi{\'o}n de los l{\'i}mites en el geoportal},
+}
+
+% Solo si el marco de codigos distritales (figura de flujo: "Census 2017 frame") se cita en el texto.
+@misc{inei_censo2017,
+  author = {{Instituto Nacional de Estad{\'i}stica e Inform{\'a}tica}},
+  title = {{Censos Nacionales 2017: XII de Poblaci{\'o}n, VII de Vivienda y III de Comunidades Ind{\'i}genas}},
+  howpublished = {INEI, Lima, Per{\'u}},
+  year = {2018},
+  url = {https://censos2017.inei.gob.pe/redatam/},
+  note = {[dataset] Consultado el 29 de noviembre de 2026},
+}
+
+@misc{nasajpl2013srtm,
+  author = {{NASA JPL}},
+  title = {{NASA Shuttle Radar Topography Mission Global 1 arc second (SRTMGL1), version 003}},
+  howpublished = {NASA Land Processes Distributed Active Archive Center},
+  year = {2013},
+  doi = {10.5067/MEaSUREs/SRTM/SRTMGL1.003},
+  note = {[dataset] Le{\'i}do en Google Earth Engine como USGS/SRTMGL1\_003},
+}
+
+@misc{c3s2019era5land,
+  author = {{Copernicus Climate Change Service}},
+  title = {{ERA5-Land hourly data from 1950 to present}},
+  howpublished = {Copernicus Climate Change Service (C3S) Climate Data Store (CDS)},
+  year = {2019},
+  doi = {10.24381/cds.e2161bac},
+  note = {[dataset] Agregados diarios le{\'i}dos en Google Earth Engine como ECMWF/ERA5\_LAND/DAILY\_AGGR},
+}
+
+@misc{naturalearth,
+  author = {{Natural Earth}},
+  title = {{Natural Earth: free vector and raster map data, Admin 0 countries (1:50m) and lakes (1:10m)}},
+  howpublished = {North American Cartographic Information Society},
+  year = {2026},
+  url = {https://www.naturalearthdata.com/},
+  note = {[dataset] Descargado con el paquete R rnaturalearth 1.2.0. Consultado el 29 de noviembre de 2026. Indicar la versi{\'o}n de Natural Earth que devuelve ne\_download()},
+}
+
+@misc{massicotte2017rnaturalearth,
+  author = {Massicotte, Philippe and South, Andy},
+  title = {{rnaturalearth: World Map Data from Natural Earth}},
+  howpublished = {CRAN: Contributed Packages, The R Foundation},
+  year = {2017},
+  doi = {10.32614/CRAN.package.rnaturalearth},
+  note = {R package version 1.2.0},
+}
+
+% =====================================================================
+% 2. METODOS (faltantes que un revisor pediria)
+% =====================================================================
+
+@article{montgomery2018,
+  author = {Montgomery, Jacob M. and Nyhan, Brendan and Torres, Michelle},
+  title = {{How Conditioning on Posttreatment Variables Can Ruin Your Experiment and What to Do about It}},
+  journal = {American Journal of Political Science},
+  year = {2018},
+  volume = {62},
+  number = {3},
+  pages = {760--775},
+  doi = {10.1111/ajps.12357},
+}
+
+@article{rosenbaum1984,
+  author = {Rosenbaum, Paul R.},
+  title = {{The Consequences of Adjustment for a Concomitant Variable That Has Been Affected by the Treatment}},
+  journal = {Journal of the Royal Statistical Society. Series A (General)},
+  year = {1984},
+  volume = {147},
+  number = {5},
+  pages = {656--666},
+  doi = {10.2307/2981697},
+}
+
+@article{acharya2016,
+  author = {Acharya, Avidit and Blackwell, Matthew and Sen, Maya},
+  title = {{Explaining Causal Findings Without Bias: Detecting and Assessing Direct Effects}},
+  journal = {American Political Science Review},
+  year = {2016},
+  volume = {110},
+  number = {3},
+  pages = {512--529},
+  doi = {10.1017/S0003055416000216},
+}
+
+@book{angrist2009,
+  author = {Angrist, Joshua D. and Pischke, J{\"o}rn-Steffen},
+  title = {{Mostly Harmless Econometrics: An Empiricist's Companion}},
+  publisher = {Princeton University Press},
+  address = {Princeton},
+  year = {2009},
+  doi = {10.1515/9781400829828},
+}
+
+@article{heitjan1990,
+  author = {Heitjan, Daniel F. and Rubin, Donald B.},
+  title = {{Inference from Coarse Data via Multiple Imputation with Application to Age Heaping}},
+  journal = {Journal of the American Statistical Association},
+  year = {1990},
+  volume = {85},
+  number = {410},
+  pages = {304--314},
+  doi = {10.1080/01621459.1990.10476202},
+}
+
+@article{huttenlocher1990,
+  author = {Huttenlocher, Janellen and Hedges, Larry V. and Bradburn, Norman M.},
+  title = {{Reports of elapsed time: Bounding and rounding processes in estimation}},
+  journal = {Journal of Experimental Psychology: Learning, Memory, and Cognition},
+  year = {1990},
+  volume = {16},
+  number = {2},
+  pages = {196--213},
+  doi = {10.1037/0278-7393.16.2.196},
+}
+
+@article{torelli1993,
+  author = {Torelli, Nicola and Trivellato, Ugo},
+  title = {{Modelling inaccuracies in job-search duration data}},
+  journal = {Journal of Econometrics},
+  year = {1993},
+  volume = {59},
+  number = {1--2},
+  pages = {187--211},
+  doi = {10.1016/0304-4076(93)90045-7},
+}
+
+@article{ahearn2009,
+  author = {A'Hearn, Brian and Baten, J{\"o}rg and Crayen, Dorothee},
+  title = {{Quantifying Quantitative Literacy: Age Heaping and the History of Human Capital}},
+  journal = {The Journal of Economic History},
+  year = {2009},
+  volume = {69},
+  number = {3},
+  pages = {783--808},
+  doi = {10.1017/S0022050709001120},
+}
+
+@article{cameron2015,
+  author = {Cameron, A. Colin and Miller, Douglas L.},
+  title = {{A Practitioner's Guide to Cluster-Robust Inference}},
+  journal = {Journal of Human Resources},
+  year = {2015},
+  volume = {50},
+  number = {2},
+  pages = {317--372},
+  doi = {10.3368/jhr.50.2.317},
+}
+
+@article{mundlak1978,
+  author = {Mundlak, Yair},
+  title = {{On the Pooling of Time Series and Cross Section Data}},
+  journal = {Econometrica},
+  year = {1978},
+  volume = {46},
+  number = {1},
+  pages = {69--85},
+  doi = {10.2307/1913646},
+}
+
+@article{clarke2025,
+  author = {Clarke, Paul S. and Polselli, Annalivia},
+  title = {{Double machine learning for static panel models with fixed effects}},
+  journal = {The Econometrics Journal},
+  year = {2025},
+  volume = {29},
+  number = {1},
+  pages = {69--86},
+  doi = {10.1093/ectj/utaf011},
+}
+
+@article{semenova2023,
+  author = {Semenova, Vira and Goldman, Matt and Chernozhukov, Victor and Taddy, Matt},
+  title = {{Inference on heterogeneous treatment effects in high-dimensional dynamic panels under weak dependence}},
+  journal = {Quantitative Economics},
+  year = {2023},
+  volume = {14},
+  number = {2},
+  pages = {471--510},
+  doi = {10.3982/QE1670},
+}
+
+@article{li2018,
+  author = {Li, Fan and Morgan, Kari Lock and Zaslavsky, Alan M.},
+  title = {{Balancing Covariates via Propensity Score Weighting}},
+  journal = {Journal of the American Statistical Association},
+  year = {2018},
+  volume = {113},
+  number = {521},
+  pages = {390--400},
+  doi = {10.1080/01621459.2016.1260466},
+}
+
+@article{ma2020,
+  author = {Ma, Xinwei and Wang, Jingshen},
+  title = {{Robust Inference Using Inverse Probability Weighting}},
+  journal = {Journal of the American Statistical Association},
+  year = {2020},
+  volume = {115},
+  number = {532},
+  pages = {1851--1860},
+  doi = {10.1080/01621459.2019.1660173},
+}
+
+@article{oster2019,
+  author = {Oster, Emily},
+  title = {{Unobservable Selection and Coefficient Stability: Theory and Evidence}},
+  journal = {Journal of Business \& Economic Statistics},
+  year = {2019},
+  volume = {37},
+  number = {2},
+  pages = {187--204},
+  doi = {10.1080/07350015.2016.1227711},
+}
+
+% =====================================================================
+% 3. LITERATURA DE DOMINIO
+% =====================================================================
+
+@article{alvarezgarcia2025,
+  author = {Alvarez-Garc{\'i}a, Wuesley and Mu{\~n}oz-V{\'i}lchez, Yudith and Figueroa, Deyanira and Estrada, Richard and Quilcate, Carlos},
+  title = {{A review of sustainable cattle genetic improvement in the Peruvian Highlands}},
+  journal = {Veterinary and Animal Science},
+  year = {2025},
+  volume = {27},
+  pages = {100427},
+  doi = {10.1016/j.vas.2025.100427},
+}
+
+@article{figueroa2025,
+  author = {Figueroa, Deyanira and Romero, Yolanda and Heredia-Vilchez, Lizeth A. and Poemape, Carlos and Alvarado, Wigoberto and Quilcate, Carlos},
+  title = {{Genomic analysis for cattle breeding improvement, progress and future perspectives in Peru: a review}},
+  journal = {Animal Biotechnology},
+  year = {2025},
+  volume = {36},
+  number = {1},
+  doi = {10.1080/10495398.2025.2547344},
+}
+
+@article{vasquezperez2022,
+  author = {V{\'a}squez P{\'e}rez, H{\'e}ctor Vladimir and Barrantes Bravo, Christian Alfredo and Vigo Mestanza, Carmen Natividad and Maicelo Quintana, Jorge Luis},
+  title = {{Factores socioecon{\'o}micos que influyen en la adopci{\'o}n de tecnolog{\'i}as para mejoramiento gen{\'e}tico de ganado vacuno en Per{\'u}}},
+  journal = {Agricultura, Sociedad y Desarrollo},
+  year = {2022},
+  volume = {19},
+  number = {3},
+  doi = {10.22231/asyd.v19i3.1358},
+}
+
+@article{vasquez2026,
+  author = {V{\'a}squez, H{\'e}ctor V. and Bobadilla, Leidy G. and Valqui, Leandro and Altamirano-Tantalean, Miguel A. and Ruiz, Donna E. and Trigoso, Milton J.},
+  title = {{Characterization of dairy cattle production systems in two micro-watersheds of the Peruvian Amazonian Andes}},
+  journal = {Frontiers in Veterinary Science},
+  year = {2026},
+  volume = {13},
+  doi = {10.3389/fvets.2026.1936252},
+}
+
+@article{faure2017,
+  author = {Faure, G. and Huamanyauri, M. K. and Salazar, I. and G{\'o}mez, C. and de Nys, E. and Dulcire, M.},
+  title = {{Privatisation of agricultural advisory services and consequences for the dairy farmers in the Mantaro Valley, Peru}},
+  journal = {The Journal of Agricultural Education and Extension},
+  year = {2017},
+  volume = {23},
+  number = {3},
+  pages = {197--211},
+  doi = {10.1080/1389224X.2017.1320639},
+}
+
+@article{castromunoz2020,
+  author = {Castro Mu{\~n}oz, Eloy and Andriamandroso, Andriamasinoro Lalaina Herinaina and Blaise, Yannick and Ron, Lenin and Montufar, Carlos and Mafwila Kinkela, Patrick and Lebeau, Fr{\'e}d{\'e}ric and Bindelle, J{\'e}r{\^o}me},
+  title = {{How do management practices and farm structure impact productive performances of dairy cattle in the province of Pichincha, Ecuador}},
+  journal = {Journal of Agriculture and Rural Development in the Tropics and Subtropics},
+  year = {2020},
+  volume = {121},
+  number = {2},
+  pages = {233--241},
+  doi = {10.17170/kobra-202010191971},
+}
+
+@article{gamarra2014,
+  author = {Gamarra C., Segundo and Cabrera Villanueva, Pr{\'o}spero Celestino},
+  title = {{An{\'a}lisis t{\'e}cnico-econ{\'o}mico de un protocolo de inseminaci{\'o}n artificial a tiempo fijo (OVSYNCH) en comparaci{\'o}n con celo detectado en vacas Holstein}},
+  journal = {Anales Cient{\'i}ficos},
+  year = {2014},
+  volume = {75},
+  number = {1},
+  pages = {191},
+  doi = {10.21704/ac.v75i1.950},
+}
+
+@article{leroy2016,
+  author = {Leroy, G. and Baumung, R. and Boettcher, P. and Scherf, B. and Hoffmann, I.},
+  title = {{Review: Sustainability of crossbreeding in developing countries; definitely not like crossing a meadow}},
+  journal = {Animal},
+  year = {2016},
+  volume = {10},
+  number = {2},
+  pages = {262--273},
+  doi = {10.1017/S175173111500213X},
+}
+
+@article{lemma2023,
+  author = {Lemma, Abebe Eshetu and Yitbarek, Mulate Chanie and Mekonen, Endalkachew Kabtamu},
+  title = {{The impact of adopting artificial cattle insemination technology by smallholder farmers on their wellbeing: The case of Yem Special District, Ethiopia}},
+  journal = {Cogent Social Sciences},
+  year = {2023},
+  volume = {9},
+  number = {1},
+  doi = {10.1080/23311886.2023.2194735},
+}
+
+@article{gururaj2026,
+  author = {Gururaj, Makarabbi and Aiswarya, S. and Supriya, Chhotaray and Kumar, Sanjay},
+  title = {{Does adoption of superior Murrah buffalo germplasm pay off? Evidence from a causal impact study in Haryana, India}},
+  journal = {Frontiers in Genetics},
+  year = {2026},
+  volume = {16},
+  doi = {10.3389/fgene.2025.1713072},
+}
+
+@article{akzar2024,
+  author = {Akzar, Rida and Peralta, Alexandra and Umberger, Wendy},
+  title = {{Understanding dis-adoption of technologies by smallholder dairy farmers in Indonesia}},
+  journal = {International Food and Agribusiness Management Review},
+  year = {2024},
+  volume = {27},
+  number = {3},
+  pages = {478--508},
+  doi = {10.22434/ifamr2022.0045},
+}
+
+@article{ettema2004,
+  author = {Ettema, J. F. and Santos, J. E. P.},
+  title = {{Impact of Age at Calving on Lactation, Reproduction, Health, and Income in First-Parity Holsteins on Commercial Farms}},
+  journal = {Journal of Dairy Science},
+  year = {2004},
+  volume = {87},
+  number = {8},
+  pages = {2730--2742},
+  doi = {10.3168/jds.S0022-0302(04)73400-1},
+}
+
+@article{wathes2014,
+  author = {Wathes, D. C. and Pollott, G. E. and Johnson, K. F. and Richardson, H. and Cooke, J. S.},
+  title = {{Heifer fertility and carry over consequences for life time production in dairy and beef cattle}},
+  journal = {Animal},
+  year = {2014},
+  volume = {8},
+  pages = {91--104},
+  doi = {10.1017/S1751731114000755},
+}
+
+@article{lecozler2008,
+  author = {Le Cozler, Y. and Lollivier, V. and Lacasse, P. and Disenhaus, C.},
+  title = {{Rearing strategy and optimizing first-calving targets in dairy heifers: a review}},
+  journal = {Animal},
+  year = {2008},
+  volume = {2},
+  number = {9},
+  pages = {1393--1404},
+  doi = {10.1017/S1751731108002498},
+}
+
+% Crossref registra 2012 (fecha de depósito); el volumen 17(2) de la RIVEP es de 2006.
+@article{arana2006,
+  author = {Arana D., Carlos and Echevarr{\'i}a C., Luisa and Segura C., Julia},
+  title = {{Factores que afectan el intervalo parto-primer servicio y primer servicio-concepci{\'o}n en vacas lecheras del valle del Mantaro durante la {\'e}poca lluviosa}},
+  journal = {Revista de Investigaciones Veterinarias del Per{\'u}},
+  year = {2006},
+  volume = {17},
+  number = {2},
+  doi = {10.15381/rivep.v17i2.1519},
+}
+
+% =====================================================================
+% 4. TRABAJOS DEL GRUPO DE AUTORES (solo los pertinentes)
+% =====================================================================
+
+@article{fuentesnavarro2015,
+  author = {Fuentes Navarro, E. and Faure, G. and Cortijo, E. and De Nys, E. and Bogue, J. and G{\'o}mez, C. and Mercado, W. and Gamboa, C. and Le Gal, P.-Y.},
+  title = {{The impacts of differentiated markets on the relationship between dairy processors and smallholder farmers in the Peruvian Andes}},
+  journal = {Agricultural Systems},
+  year = {2015},
+  volume = {132},
+  pages = {145--156},
+  doi = {10.1016/j.agsy.2014.10.003},
+}
+
+@article{fuentes2014,
+  author = {Fuentes, Eduardo and Bogue, Joe and G{\'o}mez, Carlos and Vargas, Jorge and Le Gal, Pierre-Yves},
+  title = {{Effects of dairy husbandry practices and farm types on raw milk quality collected by different categories of dairy processors in the Peruvian Andes}},
+  journal = {Tropical Animal Health and Production},
+  year = {2014},
+  volume = {46},
+  number = {8},
+  pages = {1419--1426},
+  doi = {10.1007/s11250-014-0658-6},
+}

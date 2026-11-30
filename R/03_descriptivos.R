@@ -3,13 +3,16 @@
 # -----------------------------------------------------------------------------
 # Qué hace : une leche con prácticas, declara el diseño de cada ronda y estima
 #            rendimiento, adopción y rendimiento por tramo de años con IA.
-#            Es la primera versión del análisis: el recorte 1-99 es sobre todas
-#            las rondas juntas y así se deja para no cambiar cifras ya citadas.
-#            El análisis del paper (08_ en adelante) recorta por ronda.
+#            El rendimiento se recorta a los percentiles 1-99 DENTRO de cada
+#            ronda, igual que la base analítica (08_) y que lo que dice el
+#            texto. (Hasta la revisión de nov. 2026 el recorte era global, sobre
+#            todas las rondas juntas; el recorte global queda solo como
+#            prueba de robustez en 14_.)
 # Lee      : data/processed/leche_productor.csv, practicas_productor.csv
 # Escribe  : data/processed/leche_practicas.csv
 #            results/tables/03_union.csv              tasa de union por ronda
 #            results/tables/03_rendimiento.csv        rendimiento con diseño, por ronda
+#            results/tables/03_rendimiento_recorte_comparacion.csv  recorte por ronda frente al global
 #            results/tables/03_adopcion_leche.csv     adopcion entre productores de leche
 #            results/tables/03_rend_por_ia.csv        rendimiento segun inseminacion artificial
 #            results/tables/03_rend_por_anios_ia.csv  rendimiento segun años desde la adopcion
@@ -35,9 +38,13 @@ cat("\nUnion 400B con 500AB\n"); print(union)
 
 fwrite(d, file.path(OUT, "leche_practicas.csv"))
 
-# El rendimiento tiene colas absurdas por errores de captura; se acota al 1 y 99
-lim <- d[!is.na(rend), quantile(rend, c(0.01, 0.99), na.rm = TRUE)]
-d[, rend_rec := fifelse(rend >= lim[1] & rend <= lim[2], rend, NA_real_)]
+# El rendimiento tiene colas absurdas por errores de captura; se acota al 1 y
+# 99 de cada ronda (la ronda 2019 tiene otra distribución y un recorte común
+# la deformaría frente a las demás; ver 08_ y 14_)
+d[, rend_rec := {
+  q <- quantile(rend, c(0.01, 0.99), na.rm = TRUE)
+  fifelse(!is.na(rend) & rend >= q[1] & rend <= q[2], rend, NA_real_)
+}, by = anio]
 
 # Diseño por ronda: el estrato y la UPM cambian de nombre, ya armonizados en 01
 # Solo la muestra de personas naturales entra al diseño: las empresas (CODIGO 2)
@@ -61,6 +68,20 @@ rend_tab <- rbindlist(lapply(sort(unique(d$anio)), function(y) {
 }), fill = TRUE)
 fwrite(rend_tab, file.path(TAB, "03_rendimiento.csv"))
 cat("\nRendimiento litros/vaca/año, estimado con diseño (recortado 1-99)\n"); print(rend_tab)
+
+# Comparación con el recorte global que usaba la primera versión (solo para
+# documentar cuánto cambia la serie; ninguna figura lo usa)
+lim <- d[!is.na(rend), quantile(rend, c(0.01, 0.99), na.rm = TRUE)]
+cmp_rec <- rbindlist(lapply(sort(unique(d$anio)), function(y) {
+  dt <- d[anio == y & !is.na(rend) & rend >= lim[1] & rend <= lim[2]]
+  if (nrow(dt) < 50) return(NULL)
+  m <- svymean(~rend, diseno(dt))
+  data.table(anio = y, n_global = nrow(dt), media_global = round(coef(m)), ee_global = round(SE(m), 1))
+}))
+cmp_rec <- merge(rend_tab[, .(anio, n_por_ronda = n, media_por_ronda = media, ee_por_ronda = ee.rend_rec)], cmp_rec, by = "anio")
+cmp_rec[, `:=`(dif_media = media_por_ronda - media_global, dif_pct = round(100 * (media_por_ronda / media_global - 1), 1))]
+fwrite(cmp_rec, file.path(TAB, "03_rendimiento_recorte_comparacion.csv"))
+print(cmp_rec)
 
 # Adopcion entre los productores de leche, con diseño
 adop <- rbindlist(lapply(sort(unique(d$anio)), function(y) {

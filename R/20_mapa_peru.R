@@ -1,7 +1,8 @@
 # =============================================================================
 # 20_mapa_peru.R
 # Mapa nacional del área de estudio: rendimiento lechero y adopción de la
-# inseminación artificial por provincia, rondas 2021-2025 agrupadas.
+# inseminación artificial por provincia: rendimiento 2021-2025 agrupado; IA 2022-2025
+# (la ronda 2021 no preguntó por la IA, así que su cuota sale de 2022-2025).
 #
 # Qué lee  : data/processed/indicadores_territorio.csv (estimaciones con diseño
 #            muestral, de R/05_territorio.R) y los límites distritales del INEI
@@ -88,9 +89,9 @@ panel <- function(variable, titulo_leyenda, etiquetas, paleta, letra) {
           plot.tag = element_text(face = "bold", size = 9))
 }
 
-p_rend <- panel("rend", "Milk yield\n(L cow⁻¹ yr⁻¹)", label_comma(),
+p_rend <- panel("rend", "Milk yield,\n2021–2025\n(L cow⁻¹ yr⁻¹)", label_comma(),
                 function(...) scale_fill_viridis_c(option = "mako", direction = -1, ...), "a")
-p_ia <- panel("ia", "Producers using\nartificial\ninsemination (%)",
+p_ia <- panel("ia", "Producers using\nartificial\ninsemination,\n2022–2025 (%)",
               function(x) round(100 * x),
               function(...) scale_fill_viridis_c(option = "rocket", direction = -1, ...), "b")
 

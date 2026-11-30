@@ -1,0 +1,5 @@
+propension,control_geo,n_base,pct_bajo_005,pct_sobre_095,pct_recortado,pct_tratados_recortados,n_fuera_distritos_sin_variacion,tratados_fuera_distritos_sin_variacion
+Logit (AIPW/IPWRA),Department,28334,52.0893626032329,0.0917625467636056,52.1811251499965,7.6303062869425,0,0
+Logit (AIPW/IPWRA),District,18672,45.104970008569,0.937232219365895,46.0422022279349,12.1253038077235,9662,19
+Causal forest W.hat,Department,28333,46.3346627607384,0,46.3346627607384,6.2332079527136,0,0
+Causal forest W.hat,District,18672,45.6619537275064,1.44065981148243,47.1026135389889,17.0942479071024,9661,19

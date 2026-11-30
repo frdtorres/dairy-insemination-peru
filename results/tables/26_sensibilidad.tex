@@ -1,0 +1,34 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{threeparttable}
+\caption{Sensitivity of the AI yield differential to unobserved confounding, ENA 2022--2025}
+\label{tab:sensitivity}
+\begin{tabular}{llrrrrr}
+\toprule
+\multicolumn{7}{l}{(a) E-values} \\
+\midrule
+Estimator & Wt. & \% (95\% CI) & \multicolumn{2}{c}{E-value, SMD} & \multicolumn{2}{c}{E-value, ratio} \\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+ & & & Estimate & CI limit & Estimate & CI limit \\
+\midrule
+OLS, district FE & No & 23.0 (18.4--27.7) & 1.77 & 1.66 & 1.76 & 1.65 \\
+OLS, district FE & Yes & 29.8 (20.9--39.3) & 1.95 & 1.73 & 1.92 & 1.71 \\
+AIPW, district, ATT & Yes & 20.6 (6.1--37.1) & 1.72 & 1.32 & 1.70 & 1.32 \\
+IPWRA, district, ATT & Yes & 22.9 (12.8--33.8) & 1.78 & 1.52 & 1.76 & 1.51 \\
+\midrule
+\multicolumn{7}{l}{(b) Oster's $\delta$ for the district fixed-effects regression, $R^2_{\max}=1.3\tilde R^2$} \\
+\midrule
+Short regression & Wt. & $\mathring\beta$ ($\mathring R^2$) & $\tilde\beta$ ($\tilde R^2$) & $R^2_{\max}$ & $\delta$, $\beta=0$ & $\beta^{*}$, $\delta=1$ \\
+\midrule
+AI only & No & 0.491 (0.034) & 0.207 (0.403) & 0.523 & 1.11 & 0.026 \\
+AI + FE & No & 0.389 (0.023) & 0.207 (0.074) & 0.096 & 2.14 & 0.123 \\
+AI only & Yes & 0.394 (0.022) & 0.261 (0.459) & 0.596 & 1.99 & 0.169 \\
+AI + FE & Yes & 0.442 (0.031) & 0.261 (0.086) & 0.112 & 2.38 & 0.172 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item (a) E-value \cite{vanderweele2017}: minimum strength of association, on the risk-ratio scale, that an unmeasured confounder would need with both AI use and yield, conditional on the covariates, to explain away the estimate (Estimate) or to move the confidence limit closest to the null to zero differential (CI limit). SMD: approximation for continuous outcomes, RR $\approx \exp(0.91d)$ with $d$ the coefficient divided by the standard deviation of log yield (0.898 unweighted, 0.880 weighted). Ratio: the ratio of geometric mean yields, $\exp(b)$, treated as a risk ratio. (b) Oster \cite{oster2019}: $\mathring\beta$ and $\mathring R^2$ from the short regression, $\tilde\beta$ and $\tilde R^2$ from the full district fixed-effects model of Table~\ref{tab:differential} (log points); $\delta$ is the ratio of selection on unobservables to selection on observables that would make the AI coefficient zero, and $\beta^{*}$ is the coefficient adjusted for $\delta=1$. Wt., weighted by the expansion factor. In the short regression AI + FE the district and round fixed effects are in both regressions and $R^2$ is the within-district $R^2$. Source: INEI, Encuesta Nacional Agropecuaria; authors' estimates.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

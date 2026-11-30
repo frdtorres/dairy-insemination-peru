@@ -1,0 +1,9 @@
+muestra,n,quitados
+"Step 9: complete controls (svyglm, survey design)",28370,0
+FE regressions (district + year): singletons dropped,28229,141
+AIPW / IPWRA / GPS: drop farms without altitude band,28334,36
+Causal forest: also drop farms without NDVI or frost data,28333,37
+Step 10: AI adopters with years since adoption,3725,
+AI adopters in the AIPW sample (altitude available),3722,3
+"Old vs recent, department FE: singleton department dropped",3724,1
+"Old vs recent, district FE: singleton districts dropped",3507,218

@@ -9,7 +9,7 @@
 #                recientes/antiguos en 2022 frente a 2023-2025, y la
 #                interacción IA x 2023+;
 #            (c) recortes alternativos del rendimiento (5-95 por ronda y el
-#                recorte global 1-99 de 03_), y controles ampliados (años en
+#                recorte global 1-99 sobre todas las rondas), y controles ampliados (años en
 #                la actividad, superficie, pasto cultivado, reproductores
 #                hembras mejoradas);
 #            (d) heterogeneidad por altitud solo con altitud medida en el
@@ -74,10 +74,10 @@ bb[, `:=`(q05 = quantile(rend, 0.05), q95 = quantile(rend, 0.95)), by = anio]
 c5 <- bb[rend >= q05 & rend <= q95][, ly := log(rend)]
 c5 <- c5[complete.cases(c5[, c("ly", "gen_ia", "gen_repr", CTRL_22), with = FALSE])]
 out$c1 <- tidy_mod(fe(fb, c5), "Trim 5-95 within round", "gen_ia|gen_repr")
-lim <- b[!is.na(rend), quantile(rend, c(0.01, 0.99))]   # el recorte global de 03_
+lim <- b[!is.na(rend), quantile(rend, c(0.01, 0.99))]   # recorte global, todas las rondas juntas
 cg <- bb[rend >= lim[1] & rend <= lim[2]][, ly := log(rend)]
 cg <- cg[complete.cases(cg[, c("ly", "gen_ia", "gen_repr", CTRL_22), with = FALSE])]
-out$c2 <- tidy_mod(fe(fb, cg), "Global 1-99 trim (as in 03_)", "gen_ia|gen_repr")
+out$c2 <- tidy_mod(fe(fb, cg), "Global 1-99 trim (pooled rounds)", "gen_ia|gen_repr")
 out$c3 <- tidy_mod(fe(fb, m, w = FALSE), "Unweighted (reference)", "gen_ia|gen_repr")
 m[, `:=`(l_exper = log1p(exper), l_sup = log1p(sup_ha))]
 ext <- m[complete.cases(m[, .(l_exper, l_sup, pasto_cult, hembra_mejor)])]

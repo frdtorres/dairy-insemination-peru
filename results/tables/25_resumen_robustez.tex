@@ -1,0 +1,53 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\caption{Summary of variants of the AI yield differential, ENA 2022--2025}
+\label{tab:robust-new}
+\begin{tabular}{lllllrrrl}
+\toprule
+Estimator & Geography & Controls & Trim & Estimand & \% & 95\% CI & n & Def. \\
+\midrule
+OLS FE & District & Full & -- & Conditional & 23.0 & [18.4, 27.7] & 28,229 &  \\
+OLS FE, weighted & District & Full & -- & Conditional & 29.8 & [20.9, 39.3] & 28,229 &  \\
+OLS FE & Dept. & Full & -- & Conditional & 40.4 & [35.2, 45.8] & 28,369 &  \\
+OLS FE, weighted & Dept. & Full & -- & Conditional & 43.7 & [34.0, 54.0] & 28,369 &  \\
+Survey design (svyglm) & Dept. & Full & -- & Conditional & 43.7 & [34.0, 54.0] & 28,370 &  \\
+OLS FE & District & Pre-adoption + sires & -- & Conditional & 29.2 & [24.4, 34.2] & 28,229 &  \\
+OLS FE, weighted & District & Pre-adoption + sires & -- & Conditional & 36.0 & [26.0, 46.9] & 28,229 &  \\
+OLS FE & District & Pre-adoption only & -- & Conditional & 42.5 & [37.2, 48.0] & 28,229 &  \\
+OLS FE, weighted & District & Pre-adoption only & -- & Conditional & 49.0 & [39.0, 59.7] & 28,229 &  \\
+Survey design (svyglm) & Dept. & Pre-adoption + sires & -- & Conditional & 51.5 & [40.9, 63.0] & 28,370 &  \\
+AIPW & Dept. & Full & -- & ATE & 38.7 & [27.5, 51.0] & 28,334 & no \\
+AIPW & Dept. & Full & -- & ATT & 29.7 & [18.3, 42.1] & 28,334 & yes \\
+IPWRA & Dept. & Full & -- & ATT & 32.9 & [22.9, 43.8] & 28,334 & yes \\
+IPWRA & Dept. & Full & -- & ATE & 40.8 & [31.6, 50.7] & 28,334 & no \\
+AIPW & Dept. & Full & 0.05--0.95 & ATE & 36.0 & [25.7, 47.2] & 13,549 & yes \\
+AIPW & Dept. & Full & 0.05--0.95 & ATT & 31.4 & [20.3, 43.5] & 13,549 & yes \\
+IPWRA & Dept. & Full & 0.05--0.95 & ATT & 32.7 & [22.2, 44.2] & 13,549 & yes \\
+IPWRA & Dept. & Full & 0.05--0.95 & ATE & 35.7 & [25.7, 46.5] & 13,549 & yes \\
+AIPW & District & Full & -- & ATE & 20.1 & [9.5, 31.7] & 18,672 & no \\
+AIPW & District & Full & -- & ATT & 20.6 & [6.1, 37.1] & 18,672 & yes \\
+IPWRA & District & Full & -- & ATT & 22.9 & [12.8, 33.8] & 18,672 & yes \\
+IPWRA & District & Full & -- & ATE & 25.7 & [17.4, 34.6] & 18,672 & no \\
+AIPW & District & Full & 0.05--0.95 & ATE & 25.2 & [13.8, 37.6] &  9,867 & yes \\
+AIPW & District & Full & 0.05--0.95 & ATT & 24.0 & [9.3, 40.8] &  9,867 & yes \\
+IPWRA & District & Full & 0.05--0.95 & ATT & 23.6 & [13.4, 34.7] &  9,867 & yes \\
+IPWRA & District & Full & 0.05--0.95 & ATE & 24.9 & [15.4, 35.3] &  9,867 & yes \\
+Causal forest & Dept. & Full & -- & ATE & 42.8 & [28.0, 59.2] & 28,333 & no \\
+Causal forest & Dept. & Full & -- & ATT & 38.6 & [26.9, 51.3] & 28,333 & yes \\
+Causal forest & Dept. & Full & 0.05--0.95 & ATE & 42.7 & [29.4, 57.3] & 15,205 & yes \\
+Causal forest & Dept. & Full & 0.05--0.95 & ATT & 37.9 & [25.6, 51.5] & 15,205 & yes \\
+Causal forest & District & Full & -- & ATE & 19.0 & [-10.0, 57.3] & 18,672 & no \\
+Causal forest & District & Full & -- & ATT & 9.1 & [-11.2, 34.0] & 18,672 & yes \\
+Causal forest & District & Full & 0.05--0.95 & ATE & 46.9 & [17.3, 84.0] &  9,877 & yes \\
+Causal forest & District & Full & 0.05--0.95 & ATT & 30.5 & [14.7, 48.5] &  9,877 & yes \\
+OLS FE, weighted & District & Full & -- & Conditional$^{a}$ & 29.8 & [20.7, 39.5] & 28,229 &  \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item Effect in per cent, 100[exp(b) $-$ 1]. Full controls: Table \ref{tab:differential}; pre-adoption: log cattle head and log(1 + years in the activity), with territory and round as fixed effects. Conditional = regression coefficient; ATE/ATT from AIPW, IPWRA or causal forests (CF). Trimming: propensity score within [0.05, 0.95] (Crump et al., 2009); untrimmed AI propensity is below 0.05 for 46.3\% of farms (forest, department) and 52.1\% (logit, department). District ATE refers to districts with both adopters and non-adopters. Def. = estimand identified without extrapolation beyond the overlap region. $^{a}$ SE clustered by district instead of PSU. SE: PSU-clustered (regressions), 200 cluster bootstrap replications (AIPW, IPWRA), grf doubly robust (CF). Source: INEI, Encuesta Nacional Agropecuaria; authors' estimates.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
